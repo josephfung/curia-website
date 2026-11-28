@@ -46,7 +46,6 @@ function projectMail(story, beats) {
     surface: 'mail',
     thread: { ...thread, fromLine: nameList(thread.participants) },
     invite,
-    quietRows: story.quietRows,
     freshId: beats[beats.length - 1]?.id ?? null,
   }
 }

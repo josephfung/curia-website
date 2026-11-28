@@ -7,14 +7,10 @@ export const meeting = {
   tabShort: 'Same-day meeting',
   caption: 'Joseph and the CTO spoke that afternoon. Their assistants arranged it.',
   source: 'Reconstruction of a real scheduling exchange.',
-  quietRows: [
-    { id: 'quiet-notes', from: 'Sam', subject: 'Monday notes', snippet: 'A few items for the file.', time: '12:41 PM' },
-    { id: 'quiet-receipt', from: 'Riley', subject: 'Receipt', snippet: 'Filed with the trip.', time: '12:18 PM' },
-  ],
   beats: [
     {
       id: 'incoming',
-      readMs: 3000,
+      readMs: 2000,
       incoming: {
         from: 'Alex',
         subject: 'Intro: Joseph and Alex',
@@ -24,17 +20,17 @@ export const meeting = {
       },
     },
     {
-      id: 'nathan-reply',
-      readMs: 5000,
+      id: 'curia-reply',
+      readMs: 3200,
       message: {
-        from: 'Nathan',
+        from: 'Curia',
         body: 'Thanks, Alex. Maya, Joseph could do 2:30 or 4 today. Would either work on your end?',
         expand: true,
       },
     },
     {
       id: 'maya-reply',
-      readMs: 3000,
+      readMs: 2000,
       message: {
         from: 'Maya',
         body: '2:30 works. I’ll send the invite.',

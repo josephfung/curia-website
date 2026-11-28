@@ -5,7 +5,7 @@ import { introductions, interruption, meeting } from './stories/index.js'
 describe('story projection', () => {
   it('keeps Joseph out of the email thread and shows Maya’s invite separately', () => {
     const view = projectStory(meeting, meeting.beats.length - 1)
-    expect(view.thread.messages.map((message) => message.from)).toEqual(['Alex', 'Nathan', 'Maya'])
+    expect(view.thread.messages.map((message) => message.from)).toEqual(['Alex', 'Curia', 'Maya'])
     expect(view.thread.expanded).toBe(true)
     expect(view.invite).toMatchObject({
       title: 'Joseph / Alex',
@@ -15,25 +15,27 @@ describe('story projection', () => {
     expect(view.thread.messages[1].body).toBe(meeting.beats[1].message.body)
   })
 
-  it('shows the email as a closed unread row on the first beat', () => {
+  it('opens on the email thread, with the subject and Alex’s note', () => {
     const view = projectStory(meeting, 0)
-    expect(view.thread.expanded).toBe(false)
-    expect(view.thread.unread).toBe(true)
+    expect(view.thread.subject).toBe('Intro: Joseph and Alex')
+    expect(view.thread.messages.map((message) => message.from)).toEqual(['Alex'])
     expect(view.thread.fromLine).toBe('Alex')
-    expect(view.quietRows).toHaveLength(2)
     expect(view.invite).toBeNull()
+    expect(view.quietRows).toBeUndefined()
   })
 
-  it('lets Nathan reply before the thread lists Maya', () => {
+  it('lets Curia reply before the thread lists Maya', () => {
     const view = projectStory(meeting, 1)
-    expect(view.thread.fromLine).toBe('Alex and Nathan')
+    expect(view.thread.fromLine).toBe('Alex and Curia')
     expect(view.thread.snippet).toBe(meeting.beats[1].message.body)
   })
 
-  it('shows Joseph sending the email and Nathan acknowledging the calendar request', () => {
+  it('shows Joseph sending the email and Curia acknowledging the calendar request', () => {
     const view = projectStory(interruption, interruption.beats.length - 1)
-    expect(view.messages.map((message) => message.from)).toEqual(['Nathan', 'Joseph', 'Joseph', 'Nathan'])
-    expect(view.messages[2].body).toBe('Sent. Good catch. Pls move today’s QBR too. Go with Alex’s timing.')
+    expect(view.contact).toBe('Curia')
+    expect(view.messages.map((message) => message.from)).toEqual(['Curia', 'Joseph', 'Joseph', 'Curia'])
+    expect(view.messages[0].body).toContain('Janelle')
+    expect(view.messages[2].body).toBe('Sent. Good catch. Pls move today’s QBR too. Go with Janelle’s timing.')
     expect(view.messages[2].side).toBe('out')
     expect(view.messages[3].body).toBe('Got it, boss.')
     expect(view.messages[3].side).toBe('in')
@@ -42,7 +44,7 @@ describe('story projection', () => {
   it('keeps both introductions in Draft until Joseph approves, then marks both Sent', () => {
     const waiting = projectStory(introductions, 2)
     expect(waiting.drafts.map((draft) => draft.status)).toEqual(['Draft', 'Draft'])
-    expect(waiting.messages.map((message) => message.from)).toEqual(['Nathan', 'Joseph'])
+    expect(waiting.messages.map((message) => message.from)).toEqual(['Curia', 'Joseph'])
 
     const sent = projectStory(introductions, 3)
     expect(sent.drafts.map((draft) => [draft.id, draft.status])).toEqual([

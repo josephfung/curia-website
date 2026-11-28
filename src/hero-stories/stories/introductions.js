@@ -10,16 +10,16 @@ export const introductions = {
   beats: [
     {
       id: 'offer',
-      readMs: 2000,
+      readMs: 1400,
       message: {
-        from: 'Nathan',
+        from: 'Curia',
         time: '2:41 PM',
         body: 'I picked up the notes from your call with John. You offered to introduce him to Maya and Priya. I’ve drafted both emails for you.',
       },
     },
     {
       id: 'drafts',
-      readMs: 5000,
+      readMs: 3200,
       drafts: [
         { id: 'john-maya', subject: 'Intro: John and Maya' },
         { id: 'john-priya', subject: 'Intro: John and Priya' },
@@ -27,7 +27,7 @@ export const introductions = {
     },
     {
       id: 'approve',
-      readMs: 2000,
+      readMs: 1400,
       message: {
         from: 'Joseph',
         time: '2:44 PM',
@@ -37,7 +37,7 @@ export const introductions = {
     {
       id: 'confirm',
       send: {
-        from: 'Nathan',
+        from: 'Curia',
         time: '2:44 PM',
         body: 'Both sent.',
         draftIds: ['john-maya', 'john-priya'],

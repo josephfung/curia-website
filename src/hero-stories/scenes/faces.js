@@ -1,9 +1,8 @@
 const tones = {
   Alex: '#1a73e8',
-  Nathan: '#188038',
+  Curia: '#265058',
+  Janelle: '#c45c26',
   Maya: '#9334e6',
-  Sam: '#e37400',
-  Riley: '#d93025',
   Joseph: '#174ea6',
   John: '#1967d2',
   Priya: '#c5221f',

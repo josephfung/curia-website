@@ -1,6 +1,6 @@
 /** One clock for the hero stories. Reading delays live on each beat; the hold lives here. */
 
-export const HOLD_MS = 4000
+export const HOLD_MS = 2500
 
 export function transportAction(state) {
   if (state.reducedMotion || state.mode === 'inspect') return 'play-carousel'

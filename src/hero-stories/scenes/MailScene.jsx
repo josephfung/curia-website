@@ -9,48 +9,25 @@ function Avatar({ name }) {
   )
 }
 
-function Row({ from, subject, snippet, time, unread }) {
-  return (
-    <div className={`g-row${unread ? ' is-unread' : ''}`}>
-      <Avatar name={from} />
-      <div className="g-main">
-        <div className="g-topline">
-          <span className="g-from">{from}</span>
-          <time className="g-time">{time}</time>
-        </div>
-        <div className="g-subjectline">
-          <span className="g-subject">{subject}</span>
-          {snippet && <span className="g-snippet">{snippet}</span>}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export default function MailScene({ view, reduced, motionOn }) {
-  const { thread, invite, quietRows, freshId } = view
+  const { thread, invite, freshId } = view
 
   return (
     <article className="gmail">
-      {quietRows.map((row, index) => (
-        <Enter key={row.id} fresh delay={0.05 + index * 0.16} reduced={reduced}>
-          <Row
-            from={row.from}
-            subject={row.subject}
-            snippet={row.snippet}
-            time={row.time}
-          />
-        </Enter>
-      ))}
+      <Enter fresh={freshId === 'incoming'} delay={0.04} reduced={reduced}>
+        <header className="g-thread-head">
+          <h2 className="g-title">{thread.subject}</h2>
+          <span className="g-label">Inbox</span>
+        </header>
+      </Enter>
       {thread.messages.map((message) => (
         <Enter
           key={message.id}
           fresh={message.id === 'incoming' || (motionOn && message.id === freshId)}
-          delay={message.id === 'incoming' ? 0.05 + quietRows.length * 0.16 : 0}
+          delay={message.id === 'incoming' ? 0.12 : 0}
           reduced={reduced}
         >
           <div className="g-msg">
-            {message.id === 'incoming' && <h2 className="g-title g-title-in">{thread.subject}</h2>}
             <div className="g-msg-row">
               <Avatar name={message.from} />
               <div>

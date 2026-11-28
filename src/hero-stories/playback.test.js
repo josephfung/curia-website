@@ -3,6 +3,10 @@ import { createPlayback, HOLD_MS } from './playback.js'
 import { stories } from './stories/index.js'
 import { introductions, interruption, meeting } from './stories/index.js'
 
+function readThrough(story) {
+  return story.beats.reduce((sum, beat) => sum + (beat.readMs ?? 0), 0)
+}
+
 function clock(options = {}) {
   vi.useFakeTimers()
   const playback = createPlayback(stories, {
@@ -21,16 +25,16 @@ afterEach(() => {
 })
 
 describe('hero playback', () => {
-  it('plays each story to its outcome, holds four seconds, and returns to email', () => {
+  it('plays each story to its outcome, holds, and returns to email', () => {
     const playback = clock()
     expect(playback.getState().storyId).toBe('meeting')
     expect(playback.getState().beatIndex).toBe(0)
 
-    vi.advanceTimersByTime(3000)
+    vi.advanceTimersByTime(meeting.beats[0].readMs)
     expect(playback.getState().beatIndex).toBe(1)
-    vi.advanceTimersByTime(5000)
+    vi.advanceTimersByTime(meeting.beats[1].readMs)
     expect(playback.getState().beatIndex).toBe(2)
-    vi.advanceTimersByTime(3000)
+    vi.advanceTimersByTime(meeting.beats[2].readMs)
     expect(playback.getState().beatIndex).toBe(3)
 
     vi.advanceTimersByTime(HOLD_MS - 1)
@@ -40,17 +44,17 @@ describe('hero playback', () => {
     expect(playback.getState().storyId).toBe('interruption')
     expect(playback.getState().beatIndex).toBe(0)
 
-    vi.advanceTimersByTime(5000 + 2000 + 4000 + HOLD_MS)
+    vi.advanceTimersByTime(readThrough(interruption) + HOLD_MS)
     expect(playback.getState().storyId).toBe('introductions')
 
-    vi.advanceTimersByTime(2000 + 5000 + 2000 + HOLD_MS)
+    vi.advanceTimersByTime(readThrough(introductions) + HOLD_MS)
     expect(playback.getState().storyId).toBe('meeting')
     expect(playback.getState().beatIndex).toBe(0)
   })
 
   it('cancels the old story when a tab is selected', () => {
     const playback = clock()
-    vi.advanceTimersByTime(11000 + 2000)
+    vi.advanceTimersByTime(readThrough(meeting) + Math.floor(HOLD_MS / 2))
     expect(playback.getState().storyId).toBe('meeting')
 
     playback.select(2)
@@ -93,7 +97,7 @@ describe('hero playback', () => {
     expect(playback.getState().storyId).toBe('meeting')
 
     playback.play()
-    vi.advanceTimersByTime(1999)
+    vi.advanceTimersByTime(meeting.beats[0].readMs - 1000 - 1)
     expect(playback.getState().beatIndex).toBe(0)
     vi.advanceTimersByTime(1)
     expect(playback.getState().beatIndex).toBe(1)
@@ -110,7 +114,7 @@ describe('hero playback', () => {
     expect(playback.getState().beatIndex).toBe(0)
 
     playback.play()
-    vi.advanceTimersByTime(2000)
+    vi.advanceTimersByTime(meeting.beats[0].readMs - 1000)
     expect(playback.getState().beatIndex).toBe(1)
   })
 
@@ -132,7 +136,7 @@ describe('hero playback', () => {
     vi.advanceTimersByTime(20000)
     expect(playback.getState().beatIndex).toBe(0)
     playback.hover(false)
-    vi.advanceTimersByTime(2000)
+    vi.advanceTimersByTime(meeting.beats[0].readMs - 1000)
     expect(playback.getState().beatIndex).toBe(1)
   })
 
@@ -143,7 +147,7 @@ describe('hero playback', () => {
     expect(playback.getState().beatIndex).toBe(0)
     expect(playback.getState().mode).toBe('replay')
 
-    vi.advanceTimersByTime(3000 + 5000 + 3000 + HOLD_MS)
+    vi.advanceTimersByTime(readThrough(meeting) + HOLD_MS)
     const done = playback.getState()
     expect(done.storyId).toBe('meeting')
     expect(done.mode).toBe('inspect')
@@ -169,19 +173,20 @@ describe('hero playback', () => {
     vi.advanceTimersByTime(20000)
     expect(playback.getState().beatIndex).toBe(0)
     playback.focusLeave()
-    vi.advanceTimersByTime(2000)
+    vi.advanceTimersByTime(meeting.beats[0].readMs - 1000)
     expect(playback.getState().beatIndex).toBe(1)
   })
 
   it('starts a chosen story from the beginning and keeps rotating', () => {
     const playback = clock()
-    vi.advanceTimersByTime(3000)
+    vi.advanceTimersByTime(meeting.beats[0].readMs)
     playback.jump(2)
     expect(playback.getState().storyId).toBe('introductions')
     expect(playback.getState().beatIndex).toBe(0)
     expect(playback.getState().mode).toBe('auto')
-    vi.advanceTimersByTime(60000)
-    expect(playback.getState().storyId).not.toBe('introductions')
+    vi.advanceTimersByTime(readThrough(introductions) + HOLD_MS)
+    expect(playback.getState().storyId).toBe('meeting')
+    expect(playback.getState().beatIndex).toBe(0)
   })
 
   it('shows the finished exchange and does not rotate when reduced motion is on', () => {
@@ -199,7 +204,7 @@ describe('hero playback', () => {
 
   it('jumps to the finished exchange if reduced motion turns on mid-play', () => {
     const playback = clock()
-    vi.advanceTimersByTime(3000)
+    vi.advanceTimersByTime(meeting.beats[0].readMs)
     expect(playback.getState().beatIndex).toBe(1)
     playback.setReducedMotion(true)
     expect(playback.getState().mode).toBe('inspect')
@@ -218,7 +223,7 @@ describe('hero playback', () => {
     vi.advanceTimersByTime(20000)
     expect(playback.getState().beatIndex).toBe(0)
     playback.setOffscreen(false)
-    vi.advanceTimersByTime(3000)
+    vi.advanceTimersByTime(meeting.beats[0].readMs)
     expect(playback.getState().beatIndex).toBe(1)
     playback.destroy()
     vi.advanceTimersByTime(20000)
@@ -227,11 +232,11 @@ describe('hero playback', () => {
 
   it('uses the story file delays for the signal scene', () => {
     const playback = clock()
-    vi.advanceTimersByTime(3000 + 5000 + 3000 + HOLD_MS)
+    vi.advanceTimersByTime(readThrough(meeting) + HOLD_MS)
     expect(playback.getState().storyId).toBe(interruption.id)
-    vi.advanceTimersByTime(5000)
+    vi.advanceTimersByTime(interruption.beats[0].readMs)
     expect(playback.getState().beatIndex).toBe(1)
-    vi.advanceTimersByTime(2000)
+    vi.advanceTimersByTime(interruption.beats[1].readMs)
     expect(playback.getState().beatIndex).toBe(2)
   })
 })

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { stories } from './stories/index.js'
 import { projectStory, transcriptLines } from './projectScene.js'
@@ -43,21 +43,7 @@ export default function HeroStories() {
   }
   const direction = directionRef.current
   const slide = seen.current && !state.reducedMotion
-  const stackRef = useRef(null)
-  const windowRef = useRef(null)
-  const [fade, setFade] = useState(false)
   useEffect(() => { seen.current = true }, [story.id])
-
-  useLayoutEffect(() => {
-    const stack = stackRef.current
-    const box = windowRef.current
-    if (!stack || !box || state.reducedMotion) return undefined
-    const apply = () => setFade(stack.scrollHeight > box.clientHeight + 4)
-    apply()
-    const observer = new ResizeObserver(apply)
-    observer.observe(stack)
-    return () => observer.disconnect()
-  }, [story.id, state.beatIndex, state.reducedMotion])
 
   function onDot(index) {
     if (state.reducedMotion) actions.select(index)
@@ -84,7 +70,7 @@ export default function HeroStories() {
       className="hero-stories"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Stories of Nathan at work"
+      aria-label="Stories of Curia at work"
       onMouseEnter={() => actions.hover(true)}
       onMouseLeave={() => actions.hover(false)}
       onFocusCapture={() => actions.focusEnter()}
@@ -96,8 +82,7 @@ export default function HeroStories() {
         role="tabpanel"
         id={`hero-panel-${story.id}`}
         aria-labelledby={`hero-dot-${story.id}`}
-        ref={windowRef}
-        className={`hero-window${state.reducedMotion ? ' is-reduced' : ''}${fade ? ' is-fading' : ''}`}
+        className={`hero-window${state.reducedMotion ? ' is-reduced' : ''}`}
       >
         <div className="sr-only">
           {transcriptLines(story).map((line) => <p key={line}>{line}</p>)}
@@ -110,9 +95,9 @@ export default function HeroStories() {
               initial={slide ? { x: `${direction * 100}%` } : false}
               animate={{ x: '0%' }}
               exit={slide ? { x: `${direction * -100}%` } : { opacity: 1 }}
-              transition={{ duration: slide ? 0.62 : 0, ease }}
+              transition={{ duration: slide ? 0.42 : 0, ease }}
             >
-              <div className="hero-stack" ref={stackRef}>
+              <div className="hero-stack">
                 <StoryBody view={view} reduced={state.reducedMotion} />
               </div>
             </motion.div>
