@@ -205,20 +205,31 @@ a { color: inherit; text-decoration: none; }
 .m-deleg-panel.is-open { grid-template-rows: 1fr; }
 .m-deleg-panel-clip { overflow: hidden; min-height: 0; }
 .m-deleg-duties {
-  columns: 2; column-gap: 48px;
-  list-style: none; margin: 4px 0 0; padding: 0 4px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  column-gap: 48px;
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0 4px;
 }
 .m-deleg-duties li {
-  break-inside: avoid;
-  position: relative;
-  padding: 7px 0 7px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 0;
   font-family: 'Manrope', sans-serif; font-size: 15px; line-height: 1.45;
   color: var(--m-ink);
 }
 .m-deleg-duties li::before {
   content: '';
-  position: absolute; left: 0; top: 0.72em;
-  width: 5px; height: 5px; border-radius: 50%;
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: calc(0.725em - 2.5px);
+  border-radius: 50%;
   background: var(--m-teal);
 }
 .m-deleg-example {
@@ -751,7 +762,11 @@ a { color: inherit; text-decoration: none; }
   .m-deleg-name { grid-area: name; }
   .m-deleg-preview { grid-area: preview; }
   .m-deleg-mark { grid-area: mark; }
-  .m-deleg-duties { columns: 1; }
+  .m-deleg-duties {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
   .m-trust-grid { grid-template-columns: 1fr; gap: 32px; }
   .m-logo-row { justify-content: center; gap: 20px 12px; }
   .m-logo-row li { width: 30%; }
