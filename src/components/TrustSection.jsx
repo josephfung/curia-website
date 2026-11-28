@@ -30,17 +30,11 @@ const links = [
 
 function BoundaryArt() {
   return (
-    <svg className="m-trust-art" viewBox="0 0 320 200" aria-hidden="true">
-      <rect x="78" y="22" width="164" height="156" rx="6" fill="#265058" />
-      <rect x="90" y="34" width="140" height="132" fill="#FBF8F3" />
-      <rect x="108" y="48" width="104" height="52" fill="#E7EFE8" stroke="#265058" strokeWidth="1.25" />
-      <path d="M160 48v52M108 74h104" stroke="#265058" strokeWidth="1.15" />
-      <circle cx="178" cy="62" r="7" fill="#B08A3E" />
-      <rect x="124" y="112" width="72" height="26" rx="2" fill="#1F1F1F" />
-      <text x="160" y="129" textAnchor="middle" fill="#F4EFE6" fontFamily="Lora, Georgia, serif" fontSize="14">Yours.</text>
-      <circle cx="214" cy="126" r="5" fill="#B08A3E" />
-      <rect x="148" y="166" width="24" height="6" fill="#265058" />
-    </svg>
+    <img
+      className="m-trust-art m-trust-picture"
+      src="/assets/trust/private-by-design.png"
+      alt=""
+    />
   );
 }
 
