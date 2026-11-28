@@ -14,7 +14,7 @@ export const introductions = {
       message: {
         from: 'Curia',
         time: '2:41 PM',
-        body: 'I saw the transcript from your Zoom with John...',
+        body: 'I saw the transcript from your Zoom with John - I notice you promised intros to Maya and Priya. Here are a couple drafts to get that started.',
       },
     },
     {
