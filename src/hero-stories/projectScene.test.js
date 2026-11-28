@@ -34,11 +34,22 @@ describe('story projection', () => {
     const view = projectStory(interruption, interruption.beats.length - 1)
     expect(view.contact).toBe('Curia')
     expect(view.messages.map((message) => message.from)).toEqual(['Curia', 'Joseph', 'Joseph', 'Curia'])
-    expect(view.messages[0].body).toContain('Janelle')
-    expect(view.messages[2].body).toBe('Sent. Good catch. Pls move today’s QBR too. Go with Janelle’s timing.')
+    expect(view.messages[0].body).toBe('I know you’re in a meeting. Janelle emailed and needs a decision on today’s QBR before 2. I’ve drafted a reply.')
+    expect(view.messages[2].body).toBe('Sent. Good catch. Pls let the SLT know about the new time')
+    expect(view.typing).toBeNull()
     expect(view.messages[2].side).toBe('out')
     expect(view.messages[3].body).toBe('Got it, boss.')
     expect(view.messages[3].side).toBe('in')
+  })
+
+  it('shows who is typing in the Signal thread, then replaces the dots with the message', () => {
+    const typing = projectStory(interruption, 0)
+    expect(typing.messages).toEqual([])
+    expect(typing.typing).toMatchObject({ from: 'Curia', side: 'in' })
+
+    const sent = projectStory(interruption, interruption.beats.findIndex((beat) => beat.id === 'sent'))
+    expect(sent.typing).toBeNull()
+    expect(sent.messages.at(-1).body).toBe('Sent. Good catch. Pls let the SLT know about the new time')
   })
 
   it('keeps both introductions in Draft until Joseph approves, then marks both Sent', () => {

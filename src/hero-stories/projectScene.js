@@ -61,11 +61,20 @@ function projectSignal(story, beats) {
       side: beat.message.from === 'Joseph' ? 'out' : 'in',
     })
   }
+  const last = beats[beats.length - 1]
+  const typing = last?.typing
+    ? {
+        id: last.id,
+        from: last.typing.from,
+        side: last.typing.from === 'Joseph' ? 'out' : 'in',
+      }
+    : null
   return {
     surface: 'signal',
     contact: story.contact,
     messages,
-    freshId: beats[beats.length - 1]?.id ?? null,
+    typing,
+    freshId: last?.id ?? null,
   }
 }
 

@@ -41,7 +41,7 @@
 }
 .hero-window {
   position: relative;
-  height: 360px;
+  height: 300px;
   overflow: hidden;
 }
 .hero-window::after {
@@ -278,6 +278,27 @@
   border-bottom-right-radius: 4px;
 }
 .sig-out p { color: #fff; }
+.sig-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 18px;
+  padding: 14px 16px;
+}
+.sig-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: sig-dot 1.05s infinite ease-in-out;
+}
+.sig-typing span:nth-child(2) { animation-delay: 0.16s; }
+.sig-typing span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes sig-dot {
+  0%, 70%, 100% { opacity: 0.3; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-3px); }
+}
 
 /* Slack */
 .slackapp {

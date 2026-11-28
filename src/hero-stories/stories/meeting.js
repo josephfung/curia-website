@@ -14,8 +14,8 @@ export const meeting = {
       incoming: {
         from: 'Alex',
         subject: 'Intro: Joseph and Alex',
-        snippet: 'Looping in Maya, my EA, to find a time.',
-        body: 'Looping in Maya, my EA, to find a time.',
+        snippet: 'Great to connect! Looping in Maya, my EA, to find a time.',
+        body: 'Great to connect! Looping in Maya, my EA, to find a time.',
         time: '1:06 PM',
       },
     },

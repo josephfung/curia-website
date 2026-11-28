@@ -22,6 +22,15 @@ export default function SignalScene({ view, reduced, motionOn }) {
             </div>
           </Enter>
         ))}
+        {view.typing && (
+          <Enter key={view.typing.id} fresh reduced={reduced}>
+            <div className={`sig-bubble sig-typing sig-${view.typing.side}`} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+          </Enter>
+        )}
       </div>
     </article>
   )
