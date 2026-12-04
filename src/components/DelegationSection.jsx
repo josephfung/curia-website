@@ -5,6 +5,8 @@ const intro = 'Start with the everyday details. Hand over more as you get to kno
 const closing = 'Curia learns how you like things done, and can suggest useful routines along the way.';
 const linkLabel = 'Explore capabilities →';
 
+// Trimmed to the three areas that map to executives' top concerns (Dec 2026
+// research); research/writing and life-outside-work live on /capabilities.
 const categories = [
   {
     id: 'inbox',
@@ -47,34 +49,6 @@ const categories = [
       'Prepare recurring progress updates',
     ],
     example: '“Keep an eye on the newsletter. Tell me if a draft stalls or a deadline looks tight.”',
-  },
-  {
-    id: 'research',
-    title: 'Your research and writing',
-    preview: 'Questions answered, developments tracked, drafts prepared',
-    responsibilities: [
-      'Research a question and prepare a brief',
-      'Compare options and make a recommendation',
-      'Monitor companies, topics, and industry developments',
-      'Prepare background for an important conversation',
-      'Draft correspondence and documents',
-      'Organize research so you can find it again',
-    ],
-    example: '“Watch these organizations and send me a Friday brief on changes worth knowing about.”',
-  },
-  {
-    id: 'life',
-    title: 'Your life outside work',
-    preview: 'Travel, expenses, family logistics',
-    responsibilities: [
-      'Research travel options and organize itineraries',
-      'Coordinate personal and work calendars',
-      'Capture receipts and reconcile expenses',
-      'Research family activities and local services',
-      'Find options that fit dietary preferences',
-      'Track personal appointments and reminders',
-    ],
-    example: '“Find birthday treats that work with our family’s dietary restrictions.”',
   },
 ];
 

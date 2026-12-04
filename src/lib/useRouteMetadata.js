@@ -22,7 +22,7 @@ const META = {
     // em-dash in brand title is the allowed exception; do not remove
     title: 'Curia Pricing — Self-Hosted or Managed',
     description:
-      'Run Curia yourself for free under the MIT licence, or have it set up and run for you for $1,000 a month. Compare the two and book a conversation.',
+      'Run Curia yourself for free under the MIT licence, or have it set up and run for you for $1,000 a month, all-in. Compare the two and book a conversation.',
   },
   '/governance': {
     // em-dash in brand title is the allowed exception; do not remove

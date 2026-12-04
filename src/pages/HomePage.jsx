@@ -6,6 +6,10 @@ import DelegationSection from '../components/DelegationSection.jsx';
 import TrustSection from '../components/TrustSection.jsx';
 import IntegrationsSection from '../components/IntegrationsSection.jsx';
 import HeroStories from '../hero-stories/HeroStories.jsx';
+import ControlSection from '../components/ControlSection.jsx';
+import EaSection from '../components/EaSection.jsx';
+import QuoteFigure from '../components/QuoteFigure.jsx';
+import { visibleQuotes } from '../lib/quotes.js';
 
 /* Asset paths are absolute — files live in public/assets/ and are served at /assets/ */
 
@@ -41,63 +45,26 @@ const GetStartedSection = () => (
   </section>
 );
 
-/* Hidden for now — not accepting managed-practice inquiries */
-const ManagedSection = () => (
-  <section className="m-section m-section-managed" id="managed" style={{ display: 'none' }}>
-    <div className="m-container">
-      <div className="m-eyebrow m-section-eyebrow-managed">Managed by Curia</div>
-      <h2 className="m-section-title m-section-title-managed">
-        A managed practice for CEOs who want more than the core platform.
-      </h2>
-      <div className="m-managed-body">
-        <p className="m-managed-lede">
-          Battle-tested agents built from real executive experience. Bespoke
-          development driven by your needs. Personal accountability for every
-          instance. The managed practice exists for the principals who would
-          rather have a thinking partner than a deployment.
+// One quote plus the founder line; the full set lives on /pricing.
+const proofQuote = visibleQuotes.find((q) => q.id === 'meetings');
+
+const ProofSection = () => (
+  <section className="m-section m-section-managed m-proof" id="proof">
+    <div className="m-container m-gs-proof">
+      <div className="m-bio">
+        <div className="m-bio-rule"></div>
+        <div className="m-bio-name">Built by a CEO, for himself first.</div>
+        <p className="m-bio-body">
+          Joseph Fung is a seasoned tech CEO and founder. He built Curia because it is the
+          system he always wished he had.
         </p>
-        <div className="m-managed-grid">
-          <div className="m-managed-pillar">
-            <div className="m-managed-pillar-title">Battle-tested agents</div>
-            <p className="m-pillar-body">
-              Writing-scout, essay-writer, calendar-curator, industry-intel-researcher.
-              Born from one CEO's working life, refined as new clients ask for more.
-            </p>
-          </div>
-          <div className="m-managed-pillar">
-            <div className="m-managed-pillar-title">Bespoke skills, on request</div>
-            <p className="m-pillar-body">
-              Each managed engagement adds to the system. Your feature requests
-              become tomorrow's capabilities. The roster compounds for everyone in
-              the practice.
-            </p>
-          </div>
-          <div className="m-managed-pillar">
-            <div className="m-managed-pillar-title">Personally operated</div>
-            <p className="m-pillar-body">
-              A maximum of ten managed clients. Each instance is operated, tuned,
-              and answered for personally. This is permanent positioning, not a
-              phase before scale.
-            </p>
-          </div>
-        </div>
-
-        <div className="m-bio">
-          <div className="m-bio-rule"></div>
-          <div className="m-bio-name">Joseph Fung</div>
-          <p className="m-bio-body">
-            Seasoned tech CEO and founder. Built Curia because it is the system he
-            always wished he had. He is personally accountable for every
-            instance in the managed practice.
-          </p>
-          <a className="m-bio-link" href="https://www.linkedin.com/in/josephfung/">LinkedIn →</a>
-        </div>
-
-        <div className="m-managed-cta">
-          <a className="m-cta" href="https://calendly.com/jbfung/curia">Start a conversation</a>
-          <span className="m-managed-cta-note">By invitation. No pricing page. No tiers.</span>
-        </div>
+        <a className="m-bio-link" href="/pricing#managed">More from people using Curia →</a>
       </div>
+      {proofQuote && (
+        <div className="m-quotes">
+          <QuoteFigure q={proofQuote} />
+        </div>
+      )}
     </div>
   </section>
 );
@@ -105,9 +72,16 @@ const ManagedSection = () => (
 const FaqSection = () => {
   const faqs = [
     { q: 'Who is Curia for?',                        a: 'Experienced CEOs, founders, and principals whose work spans email, calendar, relationships, and follow-through, and who want an office with more continuity, control, and memory.' },
-    // Managed-practice FAQs hidden while the managed section is dark (see ManagedSection).
-    { q: 'Can I add my own agents and skills?',      a: 'Yes. Each agent has its own mandate, tools, memory, permissions, and schedule. Curia ships with 140+ built-in tools and supports the Model Context Protocol (MCP), so external tools plug straight in.' },
-    { q: 'Where does Curia run?',                    a: 'Anywhere you can run Docker: a laptop, a VPS, your own VPC, or on-premises. It is single-tenant and self-hosted, so your data stays on your infrastructure, apart from what Curia sends to the model provider you configure.' },
+    // Developer questions (adding agents via MCP, API stability) live in the docs, not here.
+    {
+      q: 'Where does Curia run?',
+      a: (
+        <>
+          Self-hosted, anywhere you can run Docker: a laptop, a VPS, your own VPC, or on-premises. With Managed, on a dedicated private instance we run, or in your own cloud. Either way it is single-tenant, so your data is never pooled with anyone else&rsquo;s.{' '}
+          <a href="/pricing">Compare the two</a>.
+        </>
+      ),
+    },
     {
       q: 'Is Curia secure?',
       a: (
@@ -119,13 +93,12 @@ const FaqSection = () => {
       ),
     },
     { q: 'How does the audit trail work?',           a: 'Every read, draft, send, and decision is logged with a timestamp, actor, model, and SHA-256 fingerprints of the prompt and response, in append-only Postgres with causal tracing. Only tools hold credentials, and every access is logged.' },
-    { q: 'Is Curia an executive assistant replacement?', a: 'It can own many responsibilities an executive assistant or chief of staff would, but it is not a person. It works best with clear mandates, connected tools, explicit permissions, and defined escalation rules.' },
-    { q: 'Will the API surface change?',             a: 'Not after v1.0.0. From then on, agent contracts, tool manifests, channel adapters, the knowledge-graph interface, the autonomy model, and configuration schemas are frozen.' },
+    { q: 'Is Curia an executive assistant replacement?', a: 'It is built to work alongside one, taking the volume off their plate. Without an EA, it can own many responsibilities an executive assistant or chief of staff would, but it is not a person. It works best with clear mandates, connected tools, explicit permissions, and defined escalation rules.' },
     {
       q: 'What does it cost to run?',
       a: (
         <>
-          Self-hosted, the software is free under MIT and you pay only for your infrastructure and LLM API usage. Managed is $1,000 a month.{' '}
+          Self-hosted, the software is free under MIT and you pay only for your infrastructure and LLM API usage. Managed is $1,000 a month, all-in, including AI model usage.{' '}
           <a href="/pricing">Compare the two</a>.
         </>
       ),
@@ -155,11 +128,13 @@ const HomePage = () => (
   <>
     <MarketingHeader />
     <Hero />
+    <ControlSection />
     <DelegationSection />
+    <EaSection />
     <TrustSection />
     <IntegrationsSection />
+    <ProofSection />
     <GetStartedSection />
-    <ManagedSection />
     <FaqSection />
     <MarketingFooter />
   </>

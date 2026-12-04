@@ -2,6 +2,8 @@ import React from 'react';
 import MarketingHeader from '../components/MarketingHeader.jsx';
 import MarketingFooter from '../components/MarketingFooter.jsx';
 import Faq from '../components/Faq.jsx';
+import QuoteFigure from '../components/QuoteFigure.jsx';
+import { visibleQuotes } from '../lib/quotes.js';
 
 // Get started: a pricing-style page comparing the two ways to run Curia.
 // The only conversion is a conversation (no sign-up or checkout); the
@@ -37,6 +39,7 @@ const PLANS = [
     forWho: 'For executives who want everything Curia can do, without running a server.',
     includes: [
       'Everything in Self-hosted',
+      'AI model usage and hosting included: one all-in price',
       'Specialized agents and skills beyond the open-source core',
       'Custom agents and skills built for your work',
       'Hardened browser and residential proxy, so Curia can do more on the web',
@@ -53,7 +56,7 @@ const PLANS = [
 
 // [row label, self-hosted, managed]
 const COMPARISON = [
-  ['Price', 'Free, plus your server and AI model usage', '$1,000 per month'],
+  ['Price', 'Free, plus your server and AI model usage', '$1,000 per month, all-in, including AI model usage'],
   ['Agents and skills', 'The open-source core', 'The core, plus specialized agents and skills not in the open-source release'],
   ['Custom agents and skills', 'Build your own from the docs', 'Built for you'],
   ['Web capabilities', 'Standard sandboxed browser', 'Hardened browser and residential proxy'],
@@ -83,31 +86,7 @@ const STEPS = [
   },
 ];
 
-// Real users' words, tightened and paraphrased with the owner, unnamed until
-// they agree to be named (then add `name`).
-// `rating` shows stars: set it only to a rating the person actually gave
-// (e.g. they confirmed "5 out of 5"). Stars imply a real rating, so an unset
-// rating shows none.
-// Any entry marked `placeholder: true` renders only in local development and
-// is dropped from production builds, so nothing invented ever ships.
-// TODO(joseph): BEFORE PUBLISHING, confirm each person approves the wording,
-// their title, and the 5-of-5 rating. Ratings below are pending confirmation.
-const QUOTES = [
-  { quote: 'It’s cut two hours a day off my phone screen time.', role: 'Director, global financial services firm (7,000 people)', rating: 5 },
-  { quote: 'It handles all my email triage and security monitoring, and even does all the bookkeeping for my wife’s business.', role: 'CEO and founder, venture studio', rating: 5 },
-  { quote: 'Every day it catches the things I promised people in meetings, before I drop them.', role: 'CEO, 60-person SaaS company', rating: 5 },
-];
-
-const Stars = ({ rating }) => (
-  <div className="m-quote-stars" role="img" aria-label={`Rated ${rating} out of 5`}>
-    {[1, 2, 3, 4, 5].map((n) => (
-      <svg key={n} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" className={n <= rating ? 'is-on' : ''}>
-        <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
-      </svg>
-    ))}
-  </div>
-);
-const visibleQuotes = QUOTES.filter((q) => !q.placeholder || import.meta.env.DEV);
+// Quotes (and their confirm-before-publishing note) live in lib/quotes.js.
 
 const FAQS = [
   {
@@ -123,9 +102,8 @@ const FAQS = [
     a: 'Yes. Your data is yours either way. Moving from Managed to self-hosted means leaving behind the Managed-only agents, skills and tooling.',
   },
   {
-    // TODO(joseph): confirm how model usage is billed on Managed before publishing.
     q: 'Is AI model usage included in Managed?',
-    a: 'Model usage is billed at cost, with no markup, so you only pay for what Curia actually uses.',
+    a: 'Yes. $1,000 a month is all-in: AI model usage is included, and so is hosting when we run your instance. If it runs in your own cloud, the cloud bill is yours.',
   },
   {
     q: 'Who can see my data on Managed?',
@@ -231,24 +209,14 @@ const PricingPage = () => (
             </div>
             {visibleQuotes.length > 0 && (
               <div className="m-quotes">
-                {visibleQuotes.map((q, i) => (
-                  <figure className={`m-quote${q.placeholder ? ' is-placeholder' : ''}`} key={i}>
-                    {/* Unrated quotes show grey stars in development only, to preview the layout. */}
-                    {q.rating ? <Stars rating={q.rating} /> : import.meta.env.DEV ? <Stars rating={0} /> : null}
-                    <blockquote><p>{q.quote}</p></blockquote>
-                    <figcaption>
-                      {q.name && <span className="m-quote-name">{q.name}</span>}
-                      <span className="m-quote-role">{q.role}</span>
-                    </figcaption>
-                  </figure>
-                ))}
+                {visibleQuotes.map((q) => <QuoteFigure key={q.id} q={q} />)}
               </div>
             )}
           </div>
 
           <div className="m-hero-actions">
             <a className="m-cta" href={BOOK}>Book a conversation</a>
-            <span className="m-managed-cta-note">$1,000 per month. No sign-up to talk.</span>
+            <span className="m-managed-cta-note">$1,000 per month, all-in. No sign-up to talk.</span>
           </div>
         </div>
       </section>

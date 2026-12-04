@@ -719,6 +719,13 @@ a { color: inherit; text-decoration: none; }
 .m-cta-light { background: #F4EFE6; color: #1F2622; border-color: #F4EFE6; padding: 13px 24px; font-size: 15px; }
 .m-cta-light:hover { background: transparent; color: #F4EFE6; }
 
+/* Homepage: two trust cards (was three) share the row evenly. */
+.m-trust-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; max-width: 860px; }
+
+/* Homepage proof band: founder line beside one quote, no trailing gap. */
+.m-proof { padding: 96px 0; }
+.m-proof .m-gs-proof { margin-bottom: 0; align-items: center; }
+
 /* Homepage pointer to /pricing (replaces the old install block). */
 .m-gs-teaser { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
