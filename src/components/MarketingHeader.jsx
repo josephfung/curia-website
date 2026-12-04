@@ -6,7 +6,7 @@ const SECTIONS = [
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/playbook', label: 'Playbook' },
   { href: '/governance', label: 'Governance' },
-  { href: '/get-started', label: 'Get started' },
+  { href: '/pricing', label: 'Pricing' },
 ];
 
 // `home` controls how in-page anchors resolve: on the marketing page they stay

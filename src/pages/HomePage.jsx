@@ -27,14 +27,14 @@ const Hero = () => (
 const GetStartedSection = () => (
   <section className="m-section" id="get-started">
     <div className="m-container">
-      {/* Install details live on /get-started; the #get-started anchor stays so old links still land here. */}
+      {/* Install details live on /pricing; the #get-started anchor stays so old links still land here. */}
       <h2 className="m-section-title">Run it yourself, or have us run it.</h2>
       <p className="m-section-lede">
         Curia is free and open source to self-host. If you would rather not run a server,
         we set it up and run it for you.
       </p>
       <div className="m-gs-teaser">
-        <a className="m-cta" href="/get-started">Compare the options</a>
+        <a className="m-cta" href="/pricing">Compare the options</a>
         <a className="m-cta m-cta-ghost" href="https://calendly.com/jbfung/curia">Book a conversation</a>
       </div>
     </div>
@@ -126,7 +126,7 @@ const FaqSection = () => {
       a: (
         <>
           Self-hosted, the software is free under MIT and you pay only for your infrastructure and LLM API usage. Managed is $1,000 a month.{' '}
-          <a href="/get-started">Compare the two</a>.
+          <a href="/pricing">Compare the two</a>.
         </>
       ),
     },
@@ -135,7 +135,7 @@ const FaqSection = () => {
       a: (
         <>
           Self-hosted Curia is self-supported: documentation, no warranty, no support contract. If you would rather not run it alone, Managed comes with a named person accountable for your instance.{' '}
-          <a href="/get-started">See how Managed works</a>.
+          <a href="/pricing">See how Managed works</a>.
         </>
       ),
     },

@@ -613,7 +613,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--m-ink-mute);
 }
 
-/* ─ Get started page (/get-started) ──────────────────────────────── */
+/* ─ Pricing page (/pricing) ──────────────────────────────── */
 /* The first section sits directly under the header, so drop its top rule. */
 .m-gs-top { border-top: none; padding-top: 80px; }
 .m-gs-title { font-size: 52px; margin-bottom: 20px; }
@@ -708,7 +708,7 @@ a { color: inherit; text-decoration: none; }
 .m-quote-stars svg { fill: var(--m-rule); }
 .m-quote-stars svg.is-on { fill: var(--m-gold); }
 .m-quote-role { color: var(--m-ink-mute); }
-/* Development-only placeholder (stripped from production builds in GetStartedPage). */
+/* Development-only placeholder (stripped from production builds in PricingPage). */
 .m-quote.is-placeholder { opacity: 0.55; border-left-style: dashed; }
 
 .m-gs-offramp { margin: 48px 0 0; font-size: 15px; color: var(--m-ink-2); }
@@ -719,7 +719,7 @@ a { color: inherit; text-decoration: none; }
 .m-cta-light { background: #F4EFE6; color: #1F2622; border-color: #F4EFE6; padding: 13px 24px; font-size: 15px; }
 .m-cta-light:hover { background: transparent; color: #F4EFE6; }
 
-/* Homepage pointer to /get-started (replaces the old install block). */
+/* Homepage pointer to /pricing (replaces the old install block). */
 .m-gs-teaser { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
 @media (max-width: 880px) {

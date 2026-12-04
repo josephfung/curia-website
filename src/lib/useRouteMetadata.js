@@ -18,9 +18,9 @@ const META = {
     description:
       'See how Curia handles inbox triage, scheduling, meeting follow-up, relationship memory, research, standing orders, and multi-step executive work.',
   },
-  '/get-started': {
+  '/pricing': {
     // em-dash in brand title is the allowed exception; do not remove
-    title: 'Get Started with Curia — Self-Hosted or Managed',
+    title: 'Curia Pricing — Self-Hosted or Managed',
     description:
       'Run Curia yourself for free under the MIT licence, or have it set up and run for you for $1,000 a month. Compare the two and book a conversation.',
   },
@@ -37,6 +37,8 @@ const META = {
       'Ready-made plays for briefings, email, calendar, travel, finance and more. Copy one and hand it to Curia, or to any agent you use.',
   },
 };
+// /get-started is an alias of /pricing (see App.jsx).
+META['/get-started'] = META['/pricing'];
 
 // The homepage defaults, used to restore metadata when leaving a non-home route.
 const HOME = META['/'];

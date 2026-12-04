@@ -162,7 +162,7 @@ const PlanCard = ({ plan }) => (
   </article>
 );
 
-const GetStartedPage = () => (
+const PricingPage = () => (
   <>
     <MarketingHeader home={false} />
     <main>
@@ -330,4 +330,4 @@ const GetStartedPage = () => (
   </>
 );
 
-export default GetStartedPage;
+export default PricingPage;

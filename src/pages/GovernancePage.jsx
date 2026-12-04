@@ -90,7 +90,7 @@ const FAQS = [
       <>
         Someone needs to keep the server updated, as with any software you host. Setup is
         browser-based, and if you would rather not run it yourself, a managed instance is
-        available. <a href="/get-started">Compare the options</a>.
+        available. <a href="/pricing">Compare the options</a>.
       </>
     ),
   },
