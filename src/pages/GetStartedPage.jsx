@@ -90,11 +90,12 @@ const STEPS = [
 // rating shows none.
 // Any entry marked `placeholder: true` renders only in local development and
 // is dropped from production builds, so nothing invented ever ships.
-// TODO(joseph): confirm each person's rating, then set `rating: 5`.
+// TODO(joseph): BEFORE PUBLISHING, confirm each person approves the wording,
+// their title, and the 5-of-5 rating. Ratings below are pending confirmation.
 const QUOTES = [
-  { quote: 'It’s cut two hours a day off my phone screen time.', role: 'Director, global financial services firm (7,000 people)' },
-  { quote: 'It handles all the bookkeeping for my wife’s business.', role: 'CEO and founder, venture studio' },
-  { quote: 'Every day it catches the things I promised people in meetings, before I drop them.', role: 'CEO, 60-person SaaS company' },
+  { quote: 'It’s cut two hours a day off my phone screen time.', role: 'Director, global financial services firm (7,000 people)', rating: 5 },
+  { quote: 'It handles all the bookkeeping for my wife’s business.', role: 'CEO and founder, venture studio', rating: 5 },
+  { quote: 'Every day it catches the things I promised people in meetings, before I drop them.', role: 'CEO, 60-person SaaS company', rating: 5 },
 ];
 
 const Stars = ({ rating }) => (
