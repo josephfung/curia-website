@@ -106,7 +106,7 @@ const FaqSection = () => {
   const faqs = [
     { q: 'Who is Curia for?',                        a: 'Experienced CEOs, founders, and principals whose work spans email, calendar, relationships, and follow-through, and who want an office with more continuity, control, and memory.' },
     // Managed-practice FAQs hidden while the managed section is dark (see ManagedSection).
-    { q: 'Can I add my own desks?',                  a: 'Yes. A desk is a specialist agent with its own mandate, tools, memory, permissions, and schedule. Curia ships with 140+ built-in tools and supports the Model Context Protocol (MCP), so external tools plug straight in.' },
+    { q: 'Can I add my own agents and skills?',      a: 'Yes. Each agent has its own mandate, tools, memory, permissions, and schedule. Curia ships with 140+ built-in tools and supports the Model Context Protocol (MCP), so external tools plug straight in.' },
     { q: 'Where does Curia run?',                    a: 'Anywhere you can run Docker: a laptop, a VPS, your own VPC, or on-premises. It is single-tenant and self-hosted, so your data stays on your infrastructure, apart from what Curia sends to the model provider you configure.' },
     {
       q: 'Is Curia secure?',

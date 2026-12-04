@@ -20,7 +20,7 @@ const PLANS = [
     priceNote: 'MIT-licensed. You pay only for your server and AI model usage.',
     forWho: 'For offices with someone technical who will install, update and look after a server.',
     includes: [
-      'The complete Curia software, every capability',
+      'The open-source Curia core: inbox, calendar, meetings, relationships and follow-through',
       'Runs on infrastructure you control',
       'Your choice of AI model, including one on your own hardware',
       'Documentation, and issues on GitHub',
@@ -33,32 +33,36 @@ const PLANS = [
     name: 'Managed',
     price: '$1,000',
     pricePer: '/month',
-    priceNote: 'We set up Curia, run it, and keep it working for you.',
-    forWho: 'For executives who want the office without the server.',
+    priceNote: 'More than the software. Limited to a small number of executives, each personally supported.',
+    forWho: 'For executives who want everything Curia can do, without running a server.',
     includes: [
       'Everything in Self-hosted',
+      'Specialized agents and skills beyond the open-source core',
+      'Custom agents and skills built for your work',
+      'Hardened browser and residential proxy, so Curia can do more on the web',
+      'Security monitoring, uptime and performance handled, the work your IT team would otherwise do',
       'A dedicated private instance we host, or one we run in your own cloud',
-      'Email, calendar, messaging and voice connected for you',
-      'Guided onboarding with you and, if you have one, your EA',
-      'Updates, security patches, monitoring and backups handled',
-      'Custom desks built with you for the work you hand over',
+      'Setup and guided onboarding with you and, if you have one, your EA',
+      'Direct influence on the roadmap',
       'A named person to call, personally accountable for your instance',
     ],
     cta: { label: 'Book a conversation', href: BOOK },
-    ctaNote: 'No sign-up. A short call to see whether Curia fits your office.',
+    ctaNote: 'No sign-up. A short call to see whether Managed is the right fit.',
   },
 ];
 
 // [row label, self-hosted, managed]
 const COMPARISON = [
   ['Price', 'Free, plus your server and AI model usage', '$1,000 per month'],
-  ['Software', 'The same open-source code', 'The same open-source code'],
+  ['Agents and skills', 'The open-source core', 'The core, plus specialized agents and skills not in the open-source release'],
+  ['Custom agents and skills', 'Build your own from the docs', 'Built for you'],
+  ['Web capabilities', 'Standard sandboxed browser', 'Hardened browser and residential proxy'],
   ['Where it runs', 'Your infrastructure', 'A dedicated private instance, ours or your cloud'],
   ['Setup', 'You or your IT team: about 5 minutes to install, then an hour or two to connect accounts', 'Done for you'],
   ['Getting to know you', 'Curia invites you to a first conversation', 'The same, plus guided onboarding with us'],
   ['Updates and security patches', 'You apply them', 'Handled'],
-  ['Monitoring and backups', 'You', 'Handled'],
-  ['Custom desks', 'Build your own from the docs', 'Built with you'],
+  ['Security monitoring, uptime and performance', 'You', 'Handled'],
+  ['Roadmap', 'Issues and contributions on GitHub', 'Direct influence'],
   ['Who can see your data', 'Only you', 'You, and our operator as set out in your agreement'],
   ['Support', 'Documentation and GitHub issues, no warranty', 'A named person you can call'],
   ['Technical skill needed', 'Comfortable running a server', 'None'],
@@ -79,26 +83,29 @@ const STEPS = [
   },
 ];
 
-// Real quotes only, with the person's permission to be named. Placeholders
-// render in local development so the layout can be reviewed, and are dropped
-// from production builds so nothing invented ever ships.
-// TODO(joseph): replace each placeholder with a real quote, name and role,
-// and set `placeholder: false`.
+// Real users' words, tightened and paraphrased with the owner, unattributed
+// until they agree to be named (then add `name` and a fuller `role`).
+// Any entry marked `placeholder: true` renders only in local development and
+// is dropped from production builds, so nothing invented ever ships.
 const QUOTES = [
-  { quote: 'Placeholder for a real quote from a Curia user.', name: 'Name', role: 'Role, organization', placeholder: true },
-  { quote: 'Placeholder for a real quote from a Curia user.', name: 'Name', role: 'Role, organization', placeholder: true },
-  { quote: 'Placeholder for a real quote from a Curia user.', name: 'Name', role: 'Role, organization', placeholder: true },
+  { quote: 'It’s cut two hours a day off my phone screen time.', role: 'Curia user' },
+  { quote: 'It handles all the bookkeeping for my wife’s business.', role: 'Curia user' },
+  { quote: 'Every day it catches the things I promised people in meetings, before I drop them.', role: 'Curia user' },
 ];
 const visibleQuotes = QUOTES.filter((q) => !q.placeholder || import.meta.env.DEV);
 
 const FAQS = [
   {
-    q: 'Is the software different between the two?',
-    a: 'No. Managed runs the same open-source Curia you can install yourself. You are paying for the setup, the running and the person accountable for it, not for extra features.',
+    q: 'What does Managed add to the open-source version?',
+    a: 'Both start from the same open-source core. Managed adds specialized agents and skills that are not in the open-source release, custom agents and skills built for your work, a hardened browser and residential proxy that let Curia do more on the web, and the security monitoring, uptime and performance work an IT team would otherwise take on.',
+  },
+  {
+    q: 'Why is Managed $1,000 a month?',
+    a: 'Because it is more than software, and there is only room for a few. Each managed instance is set up, run and personally answered for, gets custom agents and skills, and has a direct say in what Curia builds next. Keeping the number of clients small is what makes that possible.',
   },
   {
     q: 'Can I switch between them later?',
-    a: 'Yes. It is the same software, so an instance and its data can move from self-hosted to managed, or back, whenever it suits you.',
+    a: 'Yes. Your data is yours either way. Moving from Managed to self-hosted means leaving behind the Managed-only agents, skills and tooling.',
   },
   {
     // TODO(joseph): confirm how model usage is billed on Managed before publishing.
@@ -146,10 +153,10 @@ const GetStartedPage = () => (
     <main>
       <section className="m-section m-gs-top">
         <div className="m-container">
-          <h1 className="m-section-title m-gs-title">Two ways to run your office.</h1>
+          <h1 className="m-section-title m-gs-title">Two ways to get started with Curia.</h1>
           <p className="m-hero-lede">
-            Run Curia yourself for free, or have us run it for you. Either way it is the same
-            open-source software, private to you.
+            Run the open-source core yourself for free, or have us set up and run Curia for
+            you, with more agents, more capabilities and a person accountable for it.
           </p>
           <div className="m-plans">
             {PLANS.map((plan) => <PlanCard key={plan.id} plan={plan} />)}
@@ -213,7 +220,7 @@ const GetStartedPage = () => (
                   <figure className={`m-quote${q.placeholder ? ' is-placeholder' : ''}`} key={i}>
                     <blockquote><p>{q.quote}</p></blockquote>
                     <figcaption>
-                      <span className="m-quote-name">{q.name}</span>
+                      {q.name && <span className="m-quote-name">{q.name}</span>}
                       <span className="m-quote-role">{q.role}</span>
                     </figcaption>
                   </figure>
@@ -236,7 +243,7 @@ const GetStartedPage = () => (
             <div>
               <p className="m-pillar-body" style={{ fontSize: 17, marginBottom: 20, maxWidth: 560 }}>
                 Curia is open source and single-tenant. Review the code, deploy it on
-                infrastructure you control, and add your own desks.
+                infrastructure you control, and add your own agents and skills.
               </p>
               <div className="m-phases">
                 <div className="m-phases-title">Getting started has two phases</div>
@@ -297,7 +304,7 @@ const GetStartedPage = () => (
       <section className="m-section m-section-dark m-gs-close">
         <div className="m-container">
           <h2 className="m-section-title">Not sure which fits?</h2>
-          <p className="m-section-lede">Talk it through. We will tell you honestly whether Curia suits your office, and which way to run it.</p>
+          <p className="m-section-lede">Talk it through. We will tell you honestly whether Curia suits the way you work, and which option fits.</p>
           <a className="m-cta m-cta-light" href={BOOK}>Book a conversation</a>
         </div>
       </section>
