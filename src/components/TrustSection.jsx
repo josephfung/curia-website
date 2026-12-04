@@ -15,8 +15,12 @@ const cards = [
     body: 'See how it works. Extend it. Tailor it to the way you work.',
     art: 'documents',
   },
-  // "Comes knowing the job" was dropped: an unproven claim on a page whose
-  // readers doubt AI claims. Its art (PlaybookArt) is kept for reuse.
+  {
+    id: 'playbook',
+    title: 'Comes knowing the job.',
+    body: 'Built around the work patterns of experienced executive assistants.',
+    art: 'playbook',
+  },
 ];
 
 const links = [
@@ -64,7 +68,7 @@ const TrustSection = () => (
   <section className="m-section" id="governance">
     <div className="m-container">
       <h2 className="m-section-title">Ready to work. Built to trust.</h2>
-      <div className="m-trust-grid m-trust-grid-2">
+      <div className="m-trust-grid">
         {cards.map((card) => {
           const Art = arts[card.art];
           return (
