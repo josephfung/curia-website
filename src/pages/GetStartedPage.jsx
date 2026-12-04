@@ -83,15 +83,29 @@ const STEPS = [
   },
 ];
 
-// Real users' words, tightened and paraphrased with the owner, unattributed
-// until they agree to be named (then add `name` and a fuller `role`).
+// Real users' words, tightened and paraphrased with the owner, unnamed until
+// they agree to be named (then add `name`).
+// `rating` shows stars: set it only to a rating the person actually gave
+// (e.g. they confirmed "5 out of 5"). Stars imply a real rating, so an unset
+// rating shows none.
 // Any entry marked `placeholder: true` renders only in local development and
 // is dropped from production builds, so nothing invented ever ships.
+// TODO(joseph): confirm each person's rating, then set `rating: 5`.
 const QUOTES = [
-  { quote: 'It’s cut two hours a day off my phone screen time.', role: 'Curia user' },
-  { quote: 'It handles all the bookkeeping for my wife’s business.', role: 'Curia user' },
-  { quote: 'Every day it catches the things I promised people in meetings, before I drop them.', role: 'Curia user' },
+  { quote: 'It’s cut two hours a day off my phone screen time.', role: 'Director, global financial services firm (7,000 people)' },
+  { quote: 'It handles all the bookkeeping for my wife’s business.', role: 'CEO and founder, venture studio' },
+  { quote: 'Every day it catches the things I promised people in meetings, before I drop them.', role: 'CEO, 60-person SaaS company' },
 ];
+
+const Stars = ({ rating }) => (
+  <div className="m-quote-stars" role="img" aria-label={`Rated ${rating} out of 5`}>
+    {[1, 2, 3, 4, 5].map((n) => (
+      <svg key={n} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" className={n <= rating ? 'is-on' : ''}>
+        <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+      </svg>
+    ))}
+  </div>
+);
 const visibleQuotes = QUOTES.filter((q) => !q.placeholder || import.meta.env.DEV);
 
 const FAQS = [
@@ -218,6 +232,8 @@ const GetStartedPage = () => (
               <div className="m-quotes">
                 {visibleQuotes.map((q, i) => (
                   <figure className={`m-quote${q.placeholder ? ' is-placeholder' : ''}`} key={i}>
+                    {/* Unrated quotes show grey stars in development only, to preview the layout. */}
+                    {q.rating ? <Stars rating={q.rating} /> : import.meta.env.DEV ? <Stars rating={0} /> : null}
                     <blockquote><p>{q.quote}</p></blockquote>
                     <figcaption>
                       {q.name && <span className="m-quote-name">{q.name}</span>}
