@@ -94,7 +94,7 @@ const STEPS = [
 // their title, and the 5-of-5 rating. Ratings below are pending confirmation.
 const QUOTES = [
   { quote: 'It’s cut two hours a day off my phone screen time.', role: 'Director, global financial services firm (7,000 people)', rating: 5 },
-  { quote: 'It handles all the bookkeeping for my wife’s business.', role: 'CEO and founder, venture studio', rating: 5 },
+  { quote: 'It handles all my email triage and security monitoring, and even does all the bookkeeping for my wife’s business.', role: 'CEO and founder, venture studio', rating: 5 },
   { quote: 'Every day it catches the things I promised people in meetings, before I drop them.', role: 'CEO, 60-person SaaS company', rating: 5 },
 ];
 
