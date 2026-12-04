@@ -6,6 +6,7 @@ const SECTIONS = [
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/playbook', label: 'Playbook' },
   { href: '/governance', label: 'Governance' },
+  { href: '/get-started', label: 'Get started' },
 ];
 
 // `home` controls how in-page anchors resolve: on the marketing page they stay
@@ -23,7 +24,6 @@ const MarketingHeader = ({ home = true }) => (
             {label}
           </a>
         ))}
-        <a href={home ? '#get-started' : '/#get-started'}>Get started</a>
       </nav>
       <div className="m-header-actions">
         <a className="m-cta m-cta-ghost" href="https://docs.meetcuria.com">

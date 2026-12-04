@@ -18,6 +18,12 @@ const META = {
     description:
       'See how Curia handles inbox triage, scheduling, meeting follow-up, relationship memory, research, standing orders, and multi-step executive work.',
   },
+  '/get-started': {
+    // em-dash in brand title is the allowed exception; do not remove
+    title: 'Get Started with Curia — Self-Hosted or Managed',
+    description:
+      'Run Curia yourself for free under the MIT licence, or have it set up and run for you for $1,000 a month. Compare the two and book a conversation.',
+  },
   '/governance': {
     // em-dash in brand title is the allowed exception; do not remove
     title: 'Curia Governance — Private by Design, Yours to Keep',

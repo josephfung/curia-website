@@ -21,12 +21,12 @@ const MarketingFooter = ({ home = true }) => (
           <a href="/capabilities">Capabilities</a>
           <a href="/playbook">Playbook</a>
           <a href="/governance">Governance</a>
-          <a href={home ? '#get-started' : '/#get-started'}>Get started</a>
+          <a href="/get-started">Get started</a>
         </div>
         <div className="m-footer-col">
           <div className="m-footer-col-title">Office</div>
-          {/* <a href="#managed">Managed practice</a> */}
-          <a href="https://calendly.com/jbfung/curia">Start a conversation</a>
+          <a href="/get-started#managed">Managed</a>
+          <a href="https://calendly.com/jbfung/curia">Book a conversation</a>
           <a href={home ? '#faq' : '/#faq'}>FAQ</a>
         </div>
         <div className="m-footer-col">
