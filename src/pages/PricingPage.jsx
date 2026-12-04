@@ -39,7 +39,7 @@ const PLANS = [
     forWho: 'For executives who want everything Curia can do, without running a server.',
     includes: [
       'Everything in Self-hosted',
-      'AI model usage and hosting included: one all-in price',
+      'One all-in price: AI model usage included, and hosting when we run it',
       'Specialized agents and skills beyond the open-source core',
       'Custom agents and skills built for your work',
       'Hardened browser and residential proxy, so Curia can do more on the web',
@@ -60,13 +60,13 @@ const COMPARISON = [
   ['Agents and skills', 'The open-source core', 'The core, plus specialized agents and skills not in the open-source release'],
   ['Custom agents and skills', 'Build your own from the docs', 'Built for you'],
   ['Web capabilities', 'Standard sandboxed browser', 'Hardened browser and residential proxy'],
-  ['Where it runs', 'Your infrastructure', 'A dedicated private instance, ours or your cloud'],
+  ['Where it runs', 'Your infrastructure', 'A dedicated private instance we host (included), or your own cloud (your cloud bill)'],
   ['Setup', 'You or your IT team: about 5 minutes to install, then an hour or two to connect accounts', 'Done for you'],
   ['Getting to know you', 'Curia invites you to a first conversation', 'The same, plus guided onboarding with us'],
   ['Updates and security patches', 'You apply them', 'Handled'],
   ['Security monitoring, uptime and performance', 'You', 'Handled'],
   ['Roadmap', 'Issues and contributions on GitHub', 'Direct influence'],
-  ['Who can see your data', 'Only you', 'You, and our operator as set out in your agreement'],
+  ['Who can see your data', 'You, and the AI model provider you choose (no one else with a local model)', 'You, the AI model provider, and our operator as set out in your agreement'],
   ['Support', 'Documentation and GitHub issues, no warranty', 'A named person you can call'],
   ['Technical skill needed', 'Comfortable running a server', 'None'],
 ];
@@ -159,8 +159,9 @@ const PricingPage = () => (
 
       <section className="m-section" id="compare">
         <div className="m-container">
-          <h2 className="m-section-title">Side by side.</h2>
-          <div className="m-compare-wrap">
+          <h2 className="m-section-title" id="compare-title">Side by side.</h2>
+          {/* Focusable and labelled so keyboard users can scroll it sideways on phones. */}
+          <div className="m-compare-wrap" tabIndex={0} role="region" aria-labelledby="compare-title">
             <table className="m-compare">
               <thead>
                 <tr>

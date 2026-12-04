@@ -46,7 +46,9 @@ const GetStartedSection = () => (
 );
 
 // One quote plus the founder line; the full set lives on /pricing.
-const proofQuote = visibleQuotes.find((q) => q.id === 'meetings');
+// Prefer the meetings quote, fall back to any published one, and show the
+// founder line alone (without the "more" link) if none is published yet.
+const proofQuote = visibleQuotes.find((q) => q.id === 'meetings') ?? visibleQuotes[0];
 
 const ProofSection = () => (
   <section className="m-section m-section-managed m-proof" id="proof">
@@ -58,7 +60,7 @@ const ProofSection = () => (
           Joseph Fung is a seasoned tech CEO and founder. He built Curia because it is the
           system he always wished he had.
         </p>
-        <a className="m-bio-link" href="/pricing#managed">More from people using Curia →</a>
+        {proofQuote && <a className="m-bio-link" href="/pricing#managed">More from people using Curia →</a>}
       </div>
       {proofQuote && (
         <div className="m-quotes">
@@ -77,7 +79,7 @@ const FaqSection = () => {
       q: 'Where does Curia run?',
       a: (
         <>
-          Self-hosted, anywhere you can run Docker: a laptop, a VPS, your own VPC, or on-premises. With Managed, on a dedicated private instance we run, or in your own cloud. Either way it is single-tenant, so your data is never pooled with anyone else&rsquo;s.{' '}
+          Self-hosted, anywhere you can run Docker: a laptop, a VPS, your own VPC, or on-premises. With Managed, on a dedicated private instance we run, or in your own cloud. Either way it is single-tenant, so your data is never pooled with anyone else&rsquo;s, and it reaches only the AI model provider you choose.{' '}
           <a href="/pricing">Compare the two</a>.
         </>
       ),

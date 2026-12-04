@@ -13,9 +13,8 @@ export const Stars = ({ rating }) => (
 
 // One quote: stars (if rated), the words, and the attribution.
 const QuoteFigure = ({ q }) => (
-  <figure className={`m-quote${q.placeholder ? ' is-placeholder' : ''}`}>
-    {/* Unrated quotes show grey stars in development only, to preview the layout. */}
-    {q.rating ? <Stars rating={q.rating} /> : import.meta.env.DEV ? <Stars rating={0} /> : null}
+  <figure className="m-quote">
+    {q.rating ? <Stars rating={q.rating} /> : null}
     <blockquote><p>{q.quote}</p></blockquote>
     <figcaption>
       {q.name && <span className="m-quote-name">{q.name}</span>}

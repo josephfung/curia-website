@@ -7,7 +7,7 @@ const META = {
   '/': {
     title: 'Curia — Private, open-source AI executive assistant',
     description:
-      'One point of contact backed by specialist agents for your inbox, calendar, meetings, relationships, research, and ongoing work. Open source and self-hosted.',
+      'One point of contact backed by specialist agents for your inbox, calendar, meetings, relationships, research, and ongoing work. Open source: run it yourself, or have it run for you.',
     ogTitle: 'Curia — Private, open-source AI executive assistant',
     ogDescription:
       'Curia runs specialist agents with standing mandates, private memory, explicit permissions, and clear escalation rules.',

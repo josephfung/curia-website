@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-// Accordion FAQ shared by the homepage and the governance page. One row open at
+// Accordion FAQ shared by the homepage, the governance page and /pricing. One row open at
 // a time; `initialOpen` is the row index open on load (-1 for none).
 const Faq = ({ items, initialOpen = 0 }) => {
   const [open, setOpen] = useState(initialOpen);
