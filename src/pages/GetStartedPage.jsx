@@ -168,10 +168,10 @@ const GetStartedPage = () => (
     <main>
       <section className="m-section m-gs-top">
         <div className="m-container">
-          <h1 className="m-section-title m-gs-title">Two ways to get started with Curia.</h1>
+          <h1 className="m-section-title m-gs-title">It&rsquo;s handled. You choose how.</h1>
           <p className="m-hero-lede">
-            Run the open-source core yourself for free, or have us set up and run Curia for
-            you, with more agents, more capabilities and a person accountable for it.
+            Choose how much you hand over. Run the open-source core yourself for free, or have
+            us set it up and run it for you.
           </p>
           <div className="m-plans">
             {PLANS.map((plan) => <PlanCard key={plan.id} plan={plan} />)}
