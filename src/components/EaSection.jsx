@@ -3,8 +3,6 @@ import React from 'react';
 // "Works with your EA": 16 of 18 executives in the Dec 2026 research survey
 // had an EA, and "I prefer a human assistant" was a top concern. This frames
 // Curia as taking volume off the EA, not replacing them.
-// TODO(joseph): confirm the "Working together" column matches how EAs
-// actually hand work to Curia today.
 const columns = [
   {
     title: 'Off their plate',

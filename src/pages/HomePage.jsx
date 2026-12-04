@@ -9,7 +9,7 @@ import HeroStories from '../hero-stories/HeroStories.jsx';
 import ControlSection from '../components/ControlSection.jsx';
 import EaSection from '../components/EaSection.jsx';
 import QuoteFigure from '../components/QuoteFigure.jsx';
-import { visibleQuotes } from '../lib/quotes.js';
+import { QUOTES } from '../lib/quotes.js';
 
 /* Asset paths are absolute — files live in public/assets/ and are served at /assets/ */
 
@@ -46,9 +46,8 @@ const GetStartedSection = () => (
 );
 
 // One quote plus the founder line; the full set lives on /pricing.
-// Prefer the meetings quote, fall back to any published one, and show the
-// founder line alone (without the "more" link) if none is published yet.
-const proofQuote = visibleQuotes.find((q) => q.id === 'meetings') ?? visibleQuotes[0];
+// Prefer the meetings quote; fall back to the first if its id changes.
+const proofQuote = QUOTES.find((q) => q.id === 'meetings') ?? QUOTES[0];
 
 const ProofSection = () => (
   <section className="m-section m-section-managed m-proof" id="proof">

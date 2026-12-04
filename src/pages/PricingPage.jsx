@@ -3,7 +3,7 @@ import MarketingHeader from '../components/MarketingHeader.jsx';
 import MarketingFooter from '../components/MarketingFooter.jsx';
 import Faq from '../components/Faq.jsx';
 import QuoteFigure from '../components/QuoteFigure.jsx';
-import { visibleQuotes } from '../lib/quotes.js';
+import { QUOTES } from '../lib/quotes.js';
 
 // Get started: a pricing-style page comparing the two ways to run Curia.
 // The only conversion is a conversation (no sign-up or checkout); the
@@ -86,7 +86,7 @@ const STEPS = [
   },
 ];
 
-// Quotes (and their confirm-before-publishing note) live in lib/quotes.js.
+// Quotes live in lib/quotes.js (shared with the homepage).
 
 const FAQS = [
   {
@@ -208,9 +208,9 @@ const PricingPage = () => (
               </p>
               <a className="m-bio-link" href="https://www.linkedin.com/in/josephfung/">LinkedIn →</a>
             </div>
-            {visibleQuotes.length > 0 && (
+            {QUOTES.length > 0 && (
               <div className="m-quotes">
-                {visibleQuotes.map((q) => <QuoteFigure key={q.id} q={q} />)}
+                {QUOTES.map((q) => <QuoteFigure key={q.id} q={q} />)}
               </div>
             )}
           </div>
