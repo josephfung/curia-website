@@ -1,0 +1,93 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import MarketingHeader from '../components/MarketingHeader.jsx';
+import MarketingFooter from '../components/MarketingFooter.jsx';
+import CategoryChips from '../components/playbook/CategoryChips.jsx';
+import PlayCard from '../components/playbook/PlayCard.jsx';
+import { PLAYS, PLAYS_BY_SLUG } from '../playbook/plays.js';
+import { filterPlays } from '../playbook/filter.js';
+import { playbookHref, readPlaybookUrl } from '../playbook/url.js';
+
+const SLUGS = new Set(PLAYS_BY_SLUG.keys());
+
+const readLocation = () => readPlaybookUrl(window.location.pathname, window.location.search, SLUGS);
+
+// The page keeps its whole state (open play, category, search) in the URL, so any view can be
+// shared. Search and filter changes replace the history entry; opening a play adds one, so the
+// browser's back button closes it.
+const PlaybookPage = () => {
+  const [state, setState] = useState(readLocation);
+  const { slug, category, q } = state;
+
+  useEffect(() => {
+    const onPopState = () => setState(readLocation());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const update = (changes) => {
+    const next = { ...state, ...changes };
+    window.history.replaceState(window.history.state, '', playbookHref(next));
+    setState(next);
+  };
+
+  const openPlay = (playSlug) => {
+    window.history.pushState({ playbookDialog: true }, '', playbookHref({ slug: playSlug, category, q }));
+    setState({ ...state, slug: playSlug });
+  };
+
+  const visible = useMemo(() => filterPlays(PLAYS, { category, q }), [category, q]);
+
+  return (
+    <>
+      <MarketingHeader home={false} />
+      <main className="m-section m-playbook">
+        <div className="m-container">
+          <h1 className="m-section-title" style={{ marginBottom: 24 }}>The Playbook</h1>
+          <p className="m-hero-lede" style={{ marginBottom: 48 }}>
+            Ready-made plays for getting more out of Curia. Copy one and hand it to Curia, or to
+            any agent you use.
+          </p>
+
+          <div className="m-play-toolbar">
+            <label className="m-play-search">
+              <span className="sr-only">Search plays</span>
+              <input
+                type="search"
+                placeholder="Search plays…"
+                value={q}
+                onChange={(e) => update({ q: e.target.value })}
+              />
+            </label>
+            <p className="m-play-count" aria-live="polite">
+              {visible.length} {visible.length === 1 ? 'play' : 'plays'}
+            </p>
+          </div>
+          <CategoryChips selected={category} onSelect={(id) => update({ category: id })} />
+
+          {visible.length > 0 ? (
+            <div className="m-play-grid">
+              {visible.map((play) => (
+                <PlayCard
+                  key={play.slug}
+                  play={play}
+                  href={playbookHref({ slug: play.slug, category, q })}
+                  onOpen={openPlay}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="m-play-empty">
+              <p>No plays match.</p>
+              <button type="button" className="m-cta m-cta-ghost" onClick={() => update({ category: null, q: '' })}>
+                Clear filters
+              </button>
+            </div>
+          )}
+        </div>
+      </main>
+      <MarketingFooter home={false} />
+    </>
+  );
+};
+
+export default PlaybookPage;

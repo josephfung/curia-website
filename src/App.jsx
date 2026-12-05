@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage.jsx';
 import CapabilitiesPage from './pages/CapabilitiesPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import GovernancePage from './pages/GovernancePage.jsx';
+import PlaybookPage from './pages/PlaybookPage.jsx';
 import { useRouteMetadata } from './lib/useRouteMetadata.js';
 
 // Tiny path-based router — no router dependency for a small static site.
@@ -11,7 +12,10 @@ import { useRouteMetadata } from './lib/useRouteMetadata.js';
 // _redirects file — a /privacy /index.html 200 rewrite there 308-loops to /).
 const App = () => {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  useRouteMetadata(path);
+  // /playbook/<slug> opens a play's pop-up over the list; the page manages that URL itself.
+  const isPlaybook = path === '/playbook' || path.startsWith('/playbook/');
+  useRouteMetadata(isPlaybook ? '/playbook' : path);
+  if (isPlaybook) return <PlaybookPage />;
   if (path === '/privacy') return <PrivacyPage />;
   if (path === '/capabilities') return <CapabilitiesPage />;
   if (path === '/governance') return <GovernancePage />;

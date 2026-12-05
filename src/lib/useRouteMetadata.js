@@ -24,6 +24,12 @@ const META = {
     description:
       'Why hosting your own agent beats trusting a platform: no ads, no honeypot, secrets the AI never sees, an audit trail you own, and your choice of model.',
   },
+  '/playbook': {
+    // em-dash in brand title is the allowed exception; do not remove
+    title: 'Curia Playbook — Plays for Getting More From Your Agent',
+    description:
+      'Ready-made plays for briefings, email, calendar, travel, finance and more. Copy one and hand it to Curia, or to any agent you use.',
+  },
 };
 
 // The homepage defaults, used to restore metadata when leaving a non-home route.
