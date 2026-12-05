@@ -226,7 +226,7 @@ The app currently reads `window.location.pathname` once, with no client-side nav
 
 `App.jsx` routes any path starting with `/playbook` to the Playbook page.
 
-**Header:** add **Playbook** to the main nav, after Governance.
+**Header:** add **Playbook** to the main nav, between Capabilities and Governance (owner, 2026-12-05).
 
 **Metadata:** add `/playbook` to `useRouteMetadata` (title along the lines of "Curia Playbook —
 Plays for Getting More From Your Agent", plus a description). While a pop-up is open,

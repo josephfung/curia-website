@@ -11,8 +11,8 @@ const MarketingHeader = ({ home = true }) => (
       </a>
       <nav className="m-nav" aria-label="Primary">
         <a href="/capabilities">Capabilities</a>
-        <a href="/governance">Governance</a>
         <a href="/playbook">Playbook</a>
+        <a href="/governance">Governance</a>
         <a href={home ? '#get-started' : '/#get-started'}>Get started</a>
       </nav>
       <div className="m-header-actions">
