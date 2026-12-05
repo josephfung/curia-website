@@ -3,3 +3,7 @@ dist/
 .DS_Store
 *.local
 .superpowers/
+
+# Playbook: fetched from the curia repo and generated at build time
+src/playbook/plays/
+src/playbook/generated/
