@@ -68,9 +68,16 @@ const PlayDialog = ({ play, onClose }) => {
     onClose();
   };
 
-  // A click on the <dialog> element itself (not its content) is a click on the backdrop.
+  // A click on the <dialog> element itself (not its content) is a click on the backdrop. Only
+  // close when the press also started there: dragging to select prompt text and releasing
+  // outside the panel also fires a click on the <dialog>, and must not close it.
+  const pressedOnBackdrop = useRef(false);
+  const handleMouseDown = (event) => {
+    pressedOnBackdrop.current = event.target === dialogRef.current;
+  };
   const handleClick = (event) => {
-    if (event.target === dialogRef.current) onClose();
+    if (event.target === dialogRef.current && pressedOnBackdrop.current) onClose();
+    pressedOnBackdrop.current = false;
   };
 
   return (
@@ -79,6 +86,7 @@ const PlayDialog = ({ play, onClose }) => {
       className="m-play-dialog"
       aria-labelledby="m-play-dialog-title"
       onCancel={handleCancel}
+      onMouseDown={handleMouseDown}
       onClick={handleClick}
       style={{ '--play-color': category.color }}
     >

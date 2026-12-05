@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { checkPlays, fetchPlays, iconModuleSource, kebabToPascal } from './fetch-plays.mjs'
+import { canUseCachedPlays, checkPlays, fetchPlays, iconModuleSource, kebabToPascal } from './fetch-plays.mjs'
 
 const play = (title, icon = 'sun') => `---
 title: ${title}
@@ -103,9 +103,31 @@ describe('checkPlays', () => {
     ])
   })
 
+  it('reports an empty folder as a problem', () => {
+    expect(checkPlays(tempDir({ 'README.md': '# Plays' }), () => true).problems).toEqual(['Playbook: no plays found'])
+  })
+
   it('reports duplicate titles', () => {
     const dir = tempDir({ 'a.md': play('Same'), 'b.md': play('Same') })
     expect(checkPlays(dir, () => true).problems).toEqual(['b.md: title "Same" is also used by a.md'])
+  })
+})
+
+describe('canUseCachedPlays', () => {
+  it('lets the dev server fall back to earlier plays when the clone fails', () => {
+    expect(canUseCachedPlays({ command: 'serve', localDir: undefined, cached: true })).toBe(true)
+  })
+
+  it('never falls back for a production build', () => {
+    expect(canUseCachedPlays({ command: 'build', localDir: undefined, cached: true })).toBe(false)
+  })
+
+  it('never falls back when a local folder was named, so a mistyped path is not hidden', () => {
+    expect(canUseCachedPlays({ command: 'serve', localDir: '/typo/plays', cached: true })).toBe(false)
+  })
+
+  it('cannot fall back with nothing cached', () => {
+    expect(canUseCachedPlays({ command: 'serve', localDir: undefined, cached: false })).toBe(false)
   })
 })
 

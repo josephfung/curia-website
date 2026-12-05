@@ -82,6 +82,13 @@ describe('validatePlay', () => {
     ])
   })
 
+  it('reports an icon that is not kebab-case before looking it up', () => {
+    const lookups = []
+    const problems = validatePlay({ ...valid, icon: "x' + y" }, { ...ctx, iconExists: (n) => lookups.push(n) })
+    expect(problems).toEqual([`morning-briefing.md: icon "x' + y" must be lowercase-kebab (a-z, 0-9, -)`])
+    expect(lookups).toEqual([])
+  })
+
   it('reports a non-integer order', () => {
     expect(validatePlay({ ...valid, order: Number.NaN }, ctx)).toEqual(['morning-briefing.md: order must be an integer'])
     expect(validatePlay({ ...valid, order: 1.5 }, ctx)).toEqual(['morning-briefing.md: order must be an integer'])

@@ -11,12 +11,13 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import * as lucide from 'lucide-react'
 import { CATEGORIES } from '../src/playbook/categories.js'
-import { checkPlays, fetchPlays, iconModuleSource, kebabToPascal } from './fetch-plays.mjs'
+import { canUseCachedPlays, checkPlays, fetchPlays, iconModuleSource, kebabToPascal } from './fetch-plays.mjs'
 
 const REPO_URL = 'https://github.com/josephfung/curia'
 const REF = 'main'
 
-const iconExists = (name) => kebabToPascal(name) in lucide
+// `lucide.icons` holds only real icons; the module itself also exports helpers like Icon.
+const iconExists = (name) => Object.hasOwn(lucide.icons, kebabToPascal(name))
 
 export function playsPlugin({ root = process.cwd() } = {}) {
   let command = 'build'
@@ -37,7 +38,7 @@ export function playsPlugin({ root = process.cwd() } = {}) {
         this.info?.(`Playbook: ${count} plays from ${source === 'local' ? localDir : `${REPO_URL}@${REF}`}`)
       } catch (err) {
         const cached = existsSync(dest) && readdirSync(dest).some((f) => f.endsWith('.md'))
-        if (command === 'serve' && cached) {
+        if (canUseCachedPlays({ command, localDir, cached })) {
           this.warn(`Playbook: couldn't fetch plays (${err.message}); using the copies from an earlier run`)
         } else {
           this.error(`Playbook: couldn't fetch plays: ${err.message}`)

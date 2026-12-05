@@ -51,8 +51,13 @@ export function validatePlay(play, { categoryIds, iconExists }) {
   if (typeof play.category === 'string' && play.category && !categoryIds.includes(play.category)) {
     problems.push(`${file}: category "${play.category}" is not one of ${categoryIds.join(', ')}`)
   }
-  if (typeof play.icon === 'string' && play.icon && !iconExists(play.icon)) {
-    problems.push(`${file}: icon "${play.icon}" is not a Lucide icon`)
+  // Icon names end up in generated JS source, so check their shape before anything else.
+  if (typeof play.icon === 'string' && play.icon) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(play.icon)) {
+      problems.push(`${file}: icon "${play.icon}" must be lowercase-kebab (a-z, 0-9, -)`)
+    } else if (!iconExists(play.icon)) {
+      problems.push(`${file}: icon "${play.icon}" is not a Lucide icon`)
+    }
   }
   return problems
 }

@@ -68,7 +68,15 @@ export function checkPlays(dir, iconExists) {
     else titles.set(play.title, file)
     plays.push(play)
   }
+  if (plays.length === 0 && problems.length === 0) problems.push('Playbook: no plays found')
   return { plays, problems }
+}
+
+// Whether the dev server may carry on with plays fetched by an earlier run after a fetch
+// fails. Never in a production build, and never when CURIA_PLAYS_DIR names a folder: falling
+// back there would show the old plays to someone who thinks they're previewing their edits.
+export function canUseCachedPlays({ command, localDir, cached }) {
+  return command === 'serve' && !localDir && cached
 }
 
 export function kebabToPascal(name) {
