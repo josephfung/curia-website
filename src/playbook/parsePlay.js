@@ -32,6 +32,10 @@ export function parsePlay(slug, raw) {
     icon: data.icon,
     order: data.order === undefined ? undefined : Number(data.order),
     summary: data.summary,
+    // A built-in documents something Curia already does; its body is a description, not a
+    // prompt to copy. Anything but "true" is reported by validatePlay.
+    builtIn: data.built_in === 'true',
+    ...(data.built_in !== undefined && data.built_in !== 'true' ? { builtInRaw: data.built_in } : {}),
     prompt: match[2].trim(),
   }
 }
@@ -47,6 +51,7 @@ export function validatePlay(play, { categoryIds, iconExists }) {
   if (play.order === undefined) problems.push(`${file}: order is missing`)
   else if (!Number.isInteger(play.order)) problems.push(`${file}: order must be an integer`)
   if (!play.prompt) problems.push(`${file}: prompt is missing`)
+  if (play.builtInRaw !== undefined) problems.push(`${file}: built_in must be true when present`)
 
   if (typeof play.category === 'string' && play.category && !categoryIds.includes(play.category)) {
     problems.push(`${file}: category "${play.category}" is not one of ${categoryIds.join(', ')}`)

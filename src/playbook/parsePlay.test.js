@@ -27,6 +27,7 @@ describe('parsePlay', () => {
       icon: 'sunrise',
       order: 10,
       summary: 'The day at a glance',
+      builtIn: false,
       prompt: 'Every weekday at 8am, send me one short email.',
     })
   })
@@ -48,6 +49,11 @@ describe('parsePlay', () => {
   it('keeps a later --- line inside the prompt', () => {
     const raw = RAW.replace('send me one short email.', 'send me one short email.\n\n---\n\nThen stop.')
     expect(parsePlay('x', raw).prompt).toBe('Every weekday at 8am, send me one short email.\n\n---\n\nThen stop.')
+  })
+
+  it('reads built_in as a boolean, false when absent', () => {
+    expect(parsePlay('x', RAW).builtIn).toBe(false)
+    expect(parsePlay('x', RAW.replace('order: 10', 'order: 10\nbuilt_in: true')).builtIn).toBe(true)
   })
 
   it('throws when there is no front matter', () => {
@@ -87,6 +93,11 @@ describe('validatePlay', () => {
     const problems = validatePlay({ ...valid, icon: "x' + y" }, { ...ctx, iconExists: (n) => lookups.push(n) })
     expect(problems).toEqual([`morning-briefing.md: icon "x' + y" must be lowercase-kebab (a-z, 0-9, -)`])
     expect(lookups).toEqual([])
+  })
+
+  it('reports a built_in value other than true', () => {
+    const play = parsePlay('morning-briefing', RAW.replace('order: 10', 'order: 10\nbuilt_in: yes'))
+    expect(validatePlay(play, ctx)).toEqual(['morning-briefing.md: built_in must be true when present'])
   })
 
   it('reports a non-integer order', () => {

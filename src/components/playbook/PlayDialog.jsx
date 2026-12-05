@@ -106,17 +106,29 @@ const PlayDialog = ({ play, onClose }) => {
           </button>
         </header>
         <p className="m-play-dialog-summary">{play.summary}</p>
-        <div className="m-play-dialog-prompt" ref={promptRef}>
-          {play.prompt}
-        </div>
-        <div className="m-play-dialog-actions">
-          <button type="button" className="m-cta" onClick={copy}>
-            {status === 'copied' ? 'Copied' : 'Copy prompt'}
-          </button>
-        </div>
-        <p className="m-play-dialog-note" aria-live="polite">
-          {status === 'manual' ? 'Press ⌘C / Ctrl+C to copy.' : 'Paste it to Curia, or to any agent you use.'}
-        </p>
+        {play.builtIn ? (
+          <>
+            <p className="m-play-dialog-builtin">
+              <span className="m-play-badge">Built in</span>
+              Already running in every Curia. Nothing to copy or set up.
+            </p>
+            <div className="m-play-dialog-prompt m-play-dialog-description">{play.prompt}</div>
+          </>
+        ) : (
+          <>
+            <div className="m-play-dialog-prompt" ref={promptRef}>
+              {play.prompt}
+            </div>
+            <div className="m-play-dialog-actions">
+              <button type="button" className="m-cta" onClick={copy}>
+                {status === 'copied' ? 'Copied' : 'Copy prompt'}
+              </button>
+            </div>
+            <p className="m-play-dialog-note" aria-live="polite">
+              {status === 'manual' ? 'Press ⌘C / Ctrl+C to copy.' : 'Paste it to Curia, or to any agent you use.'}
+            </p>
+          </>
+        )}
       </div>
     </dialog>
   );

@@ -17,10 +17,13 @@ export function sortPlays(plays) {
 
 // Case-insensitive search over title, summary and prompt; every word must match somewhere.
 // Keeps the input order.
-export function filterPlays(plays, { category, q }) {
+// `kind` is 'built-in' (what Curia already does), 'play' (prompts to copy) or null (both).
+export function filterPlays(plays, { category, q, kind = null }) {
   const words = (q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
   return plays.filter((p) => {
     if (category && p.category !== category) return false
+    if (kind === 'built-in' && !p.builtIn) return false
+    if (kind === 'play' && p.builtIn) return false
     if (words.length === 0) return true
     const haystack = `${p.title}\n${p.summary}\n${p.prompt}`.toLowerCase()
     return words.every((w) => haystack.includes(w))

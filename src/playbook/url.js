@@ -18,16 +18,21 @@ export function readPlaybookUrl(pathname, search, knownSlugs) {
   const slug = match ? decodeSegment(match[1]) : null
   const params = new URLSearchParams(search)
   const category = params.get('category')
+  const kind = params.get('kind')
   return {
     slug: slug && knownSlugs.has(slug) ? slug : null,
     category: category && CATEGORY_IDS.includes(category) ? category : null,
     q: params.get('q') ?? '',
+    kind: KINDS.includes(kind) ? kind : null,
   }
 }
 
-export function playbookHref({ slug, category, q } = {}) {
+export const KINDS = ['play', 'built-in']
+
+export function playbookHref({ slug, category, q, kind } = {}) {
   const params = new URLSearchParams()
   if (category) params.set('category', category)
+  if (kind) params.set('kind', kind)
   if (q && q.trim()) params.set('q', q)
   const query = params.toString()
   return `/playbook${slug ? `/${encodeURIComponent(slug)}` : ''}${query ? `?${query}` : ''}`

@@ -50,6 +50,13 @@ describe('filterPlays', () => {
     expect(slugs(filterPlays(PLAYS, { category: null, q: '(' }))).toEqual([])
   })
 
+  it('filters by kind: built-in or copyable play', () => {
+    const plays = [...PLAYS, play('inbox-triage', 'email', 5, { title: 'Inbox triage', builtIn: true })]
+    expect(slugs(filterPlays(plays, { category: null, q: '', kind: 'built-in' }))).toEqual(['inbox-triage'])
+    expect(slugs(filterPlays(plays, { category: null, q: '', kind: 'play' }))).toEqual(slugs(PLAYS))
+    expect(filterPlays(plays, { category: null, q: '', kind: null })).toEqual(plays)
+  })
+
   it('combines category and query', () => {
     expect(slugs(filterPlays(PLAYS, { category: 'calendar', q: 'calendar' }))).toEqual(['conflict-check'])
     expect(slugs(filterPlays(PLAYS, { category: 'calendar', q: '' }))).toEqual(['board-prep', 'one-on-one-agenda', 'conflict-check'])

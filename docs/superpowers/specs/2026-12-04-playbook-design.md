@@ -293,6 +293,21 @@ component; the builder maps the kebab-case names from play files to components a
 build doesn't pull in the whole set. If the only reliable route is importing every icon, a
 generated map of just the used names, written by `fetch-plays.mjs`, is acceptable.)
 
+### Built-in plays (added 2026-12-04, owner decision after review)
+
+Some plays document what Curia already does out of the box, so visitors can learn it. They
+live in the same `plays/` folder with `built_in: true` in the front matter. Their body describes
+the behaviour plus a few example requests for adjusting it, instead of a prompt.
+
+- Cards show a "Built in" badge; the pop-up shows the description and no copy button.
+- A three-way filter above the categories: All · Copy and use · Built in, kept in the URL as
+  `kind=play|built-in`.
+- A copyable play must not duplicate a built-in: Curia would run both. A dry run on a
+  throwaway Curia showed exactly that for Contact cleanup and New contact capture, so those
+  (and Meeting debrief) became built-ins.
+- Launch built-ins: inbox triage, writing voice, finished tasks, meeting debrief, duplicate
+  contacts, new contacts, scheduling access.
+
 ### Launch content
 
 All 60 plays in the appendix, with prompts written by the builder to the rules above. The owner

@@ -9,11 +9,12 @@ describe('readPlaybookUrl', () => {
       slug: 'meeting-prep',
       category: 'calendar',
       q: 'prep notes',
+      kind: null,
     })
   })
 
   it('reads the bare list', () => {
-    expect(readPlaybookUrl('/playbook', '', SLUGS)).toEqual({ slug: null, category: null, q: '' })
+    expect(readPlaybookUrl('/playbook', '', SLUGS)).toEqual({ slug: null, category: null, q: '', kind: null })
   })
 
   it('accepts a trailing slash', () => {
@@ -32,6 +33,12 @@ describe('readPlaybookUrl', () => {
   it('ignores an unknown category', () => {
     expect(readPlaybookUrl('/playbook', '?category=nope', SLUGS).category).toBe(null)
   })
+
+  it('reads kind, ignoring unknown values', () => {
+    expect(readPlaybookUrl('/playbook', '?kind=built-in', SLUGS).kind).toBe('built-in')
+    expect(readPlaybookUrl('/playbook', '?kind=play', SLUGS).kind).toBe('play')
+    expect(readPlaybookUrl('/playbook', '?kind=other', SLUGS).kind).toBe(null)
+  })
 })
 
 describe('playbookHref', () => {
@@ -47,7 +54,7 @@ describe('playbookHref', () => {
   })
 
   it('round-trips through readPlaybookUrl', () => {
-    const state = { slug: 'meeting-prep', category: 'calendar', q: '1:1 & prep' }
+    const state = { slug: 'meeting-prep', category: 'calendar', q: '1:1 & prep', kind: 'built-in' }
     const url = new URL(playbookHref(state), 'https://meetcuria.com')
     expect(readPlaybookUrl(url.pathname, url.search, SLUGS)).toEqual(state)
   })
