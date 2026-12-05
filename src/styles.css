@@ -510,9 +510,6 @@ a { color: inherit; text-decoration: none; }
   font-family: 'JetBrains Mono', monospace; font-size: 12px;
   color: var(--m-ink-mute); letter-spacing: 0.02em;
 }
-.m-cta .m-gh-mark {
-  display: inline-flex; align-items: center; margin-right: 8px; transform: translateY(1px);
-}
 .m-prereqs {
   background: var(--m-bg-alt); border: 1px solid var(--m-rule);
   border-radius: 6px; padding: 28px 28px 24px;
@@ -570,22 +567,6 @@ a { color: inherit; text-decoration: none; }
 .m-section-title-managed {
   font-style: italic; max-width: 820px; font-size: 44px;
 }
-.m-managed-lede {
-  font-family: 'Lora', Georgia, serif; font-weight: 400;
-  font-size: 21px; line-height: 1.55; color: var(--m-ink-2);
-  max-width: 720px; margin: -24px 0 64px;
-}
-.m-managed-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
-  margin-bottom: 80px;
-}
-.m-managed-pillar { display: flex; flex-direction: column; gap: 10px; }
-.m-managed-pillar-title {
-  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px;
-  text-transform: uppercase; letter-spacing: 0.14em;
-  color: var(--m-gold); padding-bottom: 12px;
-  border-bottom: 1px solid var(--m-rule);
-}
 .m-bio {
   max-width: 620px; margin-bottom: 56px;
 }
@@ -604,13 +585,129 @@ a { color: inherit; text-decoration: none; }
   font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 13px;
   color: var(--m-teal); letter-spacing: 0.02em;
 }
-.m-managed-cta {
-  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  padding-top: 28px; border-top: 1px solid var(--m-rule);
-}
 .m-managed-cta-note {
   font-family: 'Manrope', sans-serif; font-size: 13px;
   color: var(--m-ink-mute);
+}
+
+/* ─ Pricing page (/pricing) ──────────────────────────────── */
+/* The first section sits directly under the header, so drop its top rule. */
+.m-gs-top { border-top: none; padding-top: 80px; }
+.m-gs-title { font-size: 52px; margin-bottom: 20px; }
+
+/* Plan cards: two columns, Managed set apart in the managed-practice palette. */
+.m-plans {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  align-items: stretch; margin-top: 16px;
+}
+.m-plan {
+  display: flex; flex-direction: column;
+  background: var(--m-bg-alt); border: 1px solid var(--m-rule); border-radius: 8px;
+  padding: 36px 36px 32px;
+}
+.m-plan-featured { background: #FBF8F1; border-color: var(--m-gold); }
+.m-plan-name {
+  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.16em; color: var(--m-ink-mute);
+  margin: 0 0 18px;
+}
+.m-plan-featured .m-plan-name { color: var(--m-gold); }
+.m-plan-price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+.m-plan-amount {
+  font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 52px; line-height: 1;
+  letter-spacing: -0.015em; color: var(--m-ink); font-variant-numeric: tabular-nums;
+}
+.m-plan-per { font-size: 16px; color: var(--m-ink-mute); }
+.m-plan-note { font-size: 15px; line-height: 1.5; color: var(--m-ink-2); margin: 0 0 18px; }
+.m-plan-for {
+  font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.5;
+  color: var(--m-ink); margin: 0 0 22px; padding-bottom: 22px; border-bottom: 1px solid var(--m-rule);
+}
+.m-plan-list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
+.m-plan-list li {
+  position: relative; padding-left: 26px; font-size: 15px; line-height: 1.5; color: var(--m-ink-2);
+}
+/* Check mark drawn in CSS so the list needs no icon assets. */
+.m-plan-list li::before {
+  content: ''; position: absolute; left: 3px; top: 6px; width: 9px; height: 5px;
+  border-left: 2px solid var(--m-teal); border-bottom: 2px solid var(--m-teal);
+  transform: rotate(-45deg);
+}
+.m-plan-featured .m-plan-list li::before { border-color: var(--m-gold); }
+.m-plan-handle { font-size: 14px; color: var(--m-ink-mute); margin: 0 0 20px; }
+/* Push the action to the card bottom so both buttons line up. */
+.m-plan-action { margin-top: auto; padding-top: 8px; }
+.m-plan-cta { padding: 13px 24px; font-size: 15px; }
+.m-plan-ctanote { font-size: 13px; color: var(--m-ink-mute); margin: 12px 0 0; }
+
+/* Comparison table. Scrolls sideways inside its wrapper on very narrow screens. */
+.m-compare-wrap { overflow-x: auto; }
+.m-compare-wrap:focus-visible { outline: 2px solid var(--m-teal); outline-offset: 4px; }
+.m-compare { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.m-compare th, .m-compare td {
+  text-align: left; vertical-align: top; padding: 16px 20px 16px 0;
+  border-bottom: 1px solid var(--m-rule);
+}
+.m-compare thead th {
+  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.14em; color: var(--m-ink-mute);
+  border-bottom: 1px solid var(--m-ink); width: 37%;
+}
+.m-compare thead th:first-child { width: 26%; }
+.m-compare tbody th { font-weight: 600; color: var(--m-ink); }
+.m-compare td { color: var(--m-ink-2); }
+.m-compare thead .m-compare-featured { color: var(--m-gold); }
+.m-compare td.m-compare-featured { color: var(--m-ink); }
+
+/* Managed: three steps, then founder story beside the quotes. */
+.m-steps {
+  list-style: none; padding: 0; margin: 0 0 80px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px;
+}
+.m-step { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--m-rule); }
+.m-step-num {
+  font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 22px; color: var(--m-gold);
+}
+.m-step-title { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; margin: 0; color: var(--m-ink); }
+.m-gs-proof {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px;
+  align-items: start; margin-bottom: 56px;
+}
+.m-gs-proof .m-bio { margin-bottom: 0; }
+.m-quotes { display: grid; gap: 28px; }
+.m-quote { margin: 0; padding-left: 22px; border-left: 1px solid var(--m-gold); }
+.m-quote blockquote { margin: 0 0 10px; }
+.m-quote blockquote p {
+  font-family: 'Lora', Georgia, serif; font-size: 19px; line-height: 1.5; color: var(--m-ink); margin: 0;
+}
+.m-quote figcaption { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+.m-quote-name { font-weight: 700; color: var(--m-ink); }
+.m-quote-stars { display: flex; gap: 3px; margin-bottom: 10px; }
+.m-quote-stars svg { fill: var(--m-rule); }
+.m-quote-stars svg.is-on { fill: var(--m-gold); }
+.m-quote-role { color: var(--m-ink-mute); }
+
+.m-gs-offramp { margin: 48px 0 0; font-size: 15px; color: var(--m-ink-2); }
+.m-gs-offramp a { color: var(--m-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Closing band: light button on the dark background. */
+.m-gs-close .m-section-lede { margin-top: -32px; }
+.m-cta-light { background: #F4EFE6; color: #1F2622; border-color: #F4EFE6; padding: 13px 24px; font-size: 15px; }
+.m-cta-light:hover { background: transparent; color: #F4EFE6; }
+
+/* Homepage proof band: founder line beside one quote, no trailing gap. */
+.m-proof { padding: 96px 0; }
+.m-proof .m-gs-proof { margin-bottom: 0; align-items: center; }
+
+/* Homepage pointer to /pricing (replaces the old install block). */
+.m-gs-teaser { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+@media (max-width: 880px) {
+  .m-section-title.m-gs-title { font-size: 36px; }
+  .m-plans { grid-template-columns: minmax(0, 1fr); }
+  .m-plan { padding: 28px 24px 24px; }
+  .m-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 56px; }
+  .m-gs-proof { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
 
 /* ─ Deployed desks ───────────────────────────────────────────────── */
@@ -737,7 +834,6 @@ a { color: inherit; text-decoration: none; }
   .m-pillars-4 { grid-template-columns: repeat(2, 1fr); gap: 40px; }
   .m-trust { grid-template-columns: 1fr; gap: 40px; }
   .m-getstarted { grid-template-columns: 1fr; gap: 40px; }
-  .m-managed-grid { grid-template-columns: 1fr; gap: 32px; }
   .m-desk-grid { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 880px) {

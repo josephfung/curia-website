@@ -7,16 +7,22 @@ const META = {
   '/': {
     title: 'Curia — Private, open-source AI executive assistant',
     description:
-      'One point of contact backed by specialist desks for your inbox, calendar, meetings, relationships, research, and ongoing work. Open source and self-hosted.',
+      'One point of contact backed by specialist agents for your inbox, calendar, meetings, relationships, research, and ongoing work. Open source: run it yourself, or have it run for you.',
     ogTitle: 'Curia — Private, open-source AI executive assistant',
     ogDescription:
-      'Curia runs specialist desks with standing mandates, private memory, explicit permissions, and clear escalation rules.',
+      'Curia runs specialist agents with standing mandates, private memory, explicit permissions, and clear escalation rules.',
   },
   '/capabilities': {
     // em-dash in brand title is the allowed exception; do not remove
     title: 'Curia Capabilities — What Curia Can Take Off Your Plate',
     description:
       'See how Curia handles inbox triage, scheduling, meeting follow-up, relationship memory, research, standing orders, and multi-step executive work.',
+  },
+  '/pricing': {
+    // em-dash in brand title is the allowed exception; do not remove
+    title: 'Curia Pricing — Self-Hosted or Managed',
+    description:
+      'Run Curia yourself for free under the MIT licence, or have it set up and run for you for $1,000 a month, all-in. Compare the two and book a conversation.',
   },
   '/governance': {
     // em-dash in brand title is the allowed exception; do not remove
@@ -31,6 +37,8 @@ const META = {
       'Ready-made plays for briefings, email, calendar, travel, finance and more. Copy one and hand it to Curia, or to any agent you use.',
   },
 };
+// /get-started is an alias of /pricing (see App.jsx).
+META['/get-started'] = META['/pricing'];
 
 // The homepage defaults, used to restore metadata when leaving a non-home route.
 const HOME = META['/'];

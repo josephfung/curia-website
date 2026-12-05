@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage.jsx';
 import CapabilitiesPage from './pages/CapabilitiesPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import GovernancePage from './pages/GovernancePage.jsx';
+import PricingPage from './pages/PricingPage.jsx';
 import { useRouteMetadata } from './lib/useRouteMetadata.js';
 
 // Loaded on demand: the Playbook carries every play's prompt text and its icons, which the
@@ -28,6 +29,8 @@ const App = () => {
   if (path === '/privacy') return <PrivacyPage />;
   if (path === '/capabilities') return <CapabilitiesPage />;
   if (path === '/governance') return <GovernancePage />;
+  // /get-started is kept as an alias for links shared before the page moved to /pricing.
+  if (path === '/pricing' || path === '/get-started') return <PricingPage />;
   return <HomePage />;
 };
 
