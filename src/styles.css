@@ -111,6 +111,49 @@ a { color: inherit; text-decoration: none; }
 /* Header buttons swap to short labels on narrow viewports (see Responsive). */
 .m-label-short { display: none; }
 
+/* Mobile menu: the button and panel only appear at ≤720px (see Responsive), where .m-nav is hidden. */
+.m-menu-toggle, .m-menu, .m-menu-scrim { display: none; }
+.m-menu-toggle {
+  align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; margin-right: -6px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--m-ink);
+  transition: background 120ms;
+}
+.m-menu-toggle:hover, .m-menu-toggle[aria-expanded="true"] { background: var(--m-bg-alt); }
+.m-menu {
+  position: absolute; top: 100%; left: 0; right: 0;
+  max-height: calc(100dvh - 100%); overflow-y: auto;
+  background: var(--m-bg);
+  border-bottom: 1px solid var(--m-rule);
+  box-shadow: 0 18px 40px rgba(31,31,31,0.18);
+  padding: 8px 20px 24px;
+}
+.m-menu-list { list-style: none; margin: 0; padding: 0; }
+.m-menu-list a {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 56px;
+  font-size: 18px; font-weight: 600; color: var(--m-ink);
+  border-bottom: 1px solid var(--m-rule);
+}
+.m-menu-list a:hover { color: var(--m-teal); }
+.m-menu-list a[aria-current="page"] {
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px;
+}
+.m-menu-docs {
+  margin-top: 20px; width: 100%; min-height: 48px;
+  justify-content: center; font-size: 15px;
+}
+.m-menu { z-index: 1; }
+.m-menu-docs { display: flex; }
+/* Dims the page behind the open menu. The header row and panel sit above it (z-index 1 within
+   the header's stacking context), so the row carries its own background. */
+.m-menu-scrim {
+  position: fixed; inset: 0; z-index: 0;
+  background: rgba(31,31,31,0.38);
+}
+.m-header[data-menu-open] .m-header-inner { position: relative; z-index: 1; background: var(--m-bg); }
+
 /* ─ Hero ─────────────────────────────────────────────────────────── */
 .m-hero { padding: 96px 0 80px; }
 .m-eyebrow {
@@ -144,6 +187,9 @@ a { color: inherit; text-decoration: none; }
 
 /* ─ Section primitives ───────────────────────────────────────────── */
 .m-section { padding: 96px 0; border-top: 1px solid var(--m-rule); }
+/* In-page jumps (#get-started, #faq) land below the sticky header (~70px tall) instead of under it.
+   :where() keeps this at zero specificity so sections with their own offset (.m-deleg) keep it. */
+:where(.m-section[id]) { scroll-margin-top: 72px; }
 .m-section-eyebrow {
   font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px;
   text-transform: uppercase; letter-spacing: 0.16em;
@@ -775,8 +821,13 @@ a { color: inherit; text-decoration: none; }
   .m-trust-grid { grid-template-columns: 1fr; gap: 32px; }
   .m-logo-row { justify-content: center; gap: 20px 12px; }
   .m-logo-row li { width: 30%; }
-  /* Nav and header buttons no longer fit side by side; the footer repeats these links. */
+  /* Nav and header buttons no longer fit side by side: the nav and Docs move into the menu. */
   .m-nav { display: none; }
+  .m-header-inner { padding-top: 12px; padding-bottom: 12px; }
+  .m-header-actions { gap: 6px; }
+  .m-header-docs { display: none; }
+  .m-menu-toggle { display: inline-flex; }
+  .m-menu:not([hidden]), .m-menu-scrim:not([hidden]) { display: block; }
   /* Below this the wide diagram's text gets too small; switch to the tall layout. */
   .m-flow { padding: 24px 16px; }
   .m-flow .m-flow-wide { display: none; }
