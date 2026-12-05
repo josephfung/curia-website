@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 // Per-route document metadata. The '/' entry defines the homepage defaults used
 // both to set metadata on the homepage itself and to restore defaults on cleanup
@@ -24,6 +24,12 @@ const META = {
     description:
       'Why hosting your own agent beats trusting a platform: no ads, no honeypot, secrets the AI never sees, an audit trail you own, and your choice of model.',
   },
+  '/playbook': {
+    // em-dash in brand title is the allowed exception; do not remove
+    title: 'Curia Playbook — Plays for Getting More From Your Agent',
+    description:
+      'Ready-made plays for briefings, email, calendar, travel, finance and more. Copy one and hand it to Curia, or to any agent you use.',
+  },
 };
 
 // The homepage defaults, used to restore metadata when leaving a non-home route.
@@ -40,7 +46,9 @@ function setMeta(name, attr, value) {
 }
 
 export function useRouteMetadata(path) {
-  useEffect(() => {
+  // A layout effect runs before every child's regular effect, so a page that sets a more
+  // specific title on mount (the Playbook's play pop-up) isn't overwritten by these defaults.
+  useLayoutEffect(() => {
     const m = META[path];
     // Unknown paths (e.g. /privacy) keep whatever index.html set; don't touch.
     if (!m) return;
