@@ -1,4 +1,12 @@
 import React from 'react';
+import { isCurrentSection } from '../lib/navCurrent.js';
+
+// The page sections in the main nav. The one you're on is marked with aria-current.
+const SECTIONS = [
+  { href: '/capabilities', label: 'Capabilities' },
+  { href: '/playbook', label: 'Playbook' },
+  { href: '/governance', label: 'Governance' },
+];
 
 // `home` controls how in-page anchors resolve: on the marketing page they stay
 // local (#section); on a standalone route like /privacy they jump back to the
@@ -10,9 +18,11 @@ const MarketingHeader = ({ home = true }) => (
         <img src="/assets/logo-curia-wordmark.svg" alt="Curia" width="105" height="24" />
       </a>
       <nav className="m-nav" aria-label="Primary">
-        <a href="/capabilities">Capabilities</a>
-        <a href="/playbook">Playbook</a>
-        <a href="/governance">Governance</a>
+        {SECTIONS.map(({ href, label }) => (
+          <a key={href} href={href} aria-current={isCurrentSection(window.location.pathname, href) ? 'page' : undefined}>
+            {label}
+          </a>
+        ))}
         <a href={home ? '#get-started' : '/#get-started'}>Get started</a>
       </nav>
       <div className="m-header-actions">
