@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 // Per-route document metadata. The '/' entry defines the homepage defaults used
 // both to set metadata on the homepage itself and to restore defaults on cleanup
@@ -46,7 +46,9 @@ function setMeta(name, attr, value) {
 }
 
 export function useRouteMetadata(path) {
-  useEffect(() => {
+  // A layout effect runs before every child's regular effect, so a page that sets a more
+  // specific title on mount (the Playbook's play pop-up) isn't overwritten by these defaults.
+  useLayoutEffect(() => {
     const m = META[path];
     // Unknown paths (e.g. /privacy) keep whatever index.html set; don't touch.
     if (!m) return;

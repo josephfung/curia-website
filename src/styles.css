@@ -871,8 +871,8 @@ a { color: inherit; text-decoration: none; }
 }
 .m-play-card:hover { box-shadow: 0 4px 16px rgba(31,31,31,0.08); transform: translateY(-1px); }
 .m-play-card:focus-visible { outline: 2px solid var(--m-teal); outline-offset: 2px; }
+.m-play-card-icon { grid-area: icon; }
 .m-play-card-icon, .m-play-dialog-icon {
-  grid-area: icon;
   display: inline-flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; border-radius: 8px;
   color: var(--play-color, var(--m-teal));
@@ -903,4 +903,54 @@ a { color: inherit; text-decoration: none; }
   .m-play-grid { grid-template-columns: minmax(0, 1fr); }
   .m-play-toolbar { flex-direction: column; align-items: stretch; }
   .m-play-search { max-width: none; }
+}
+
+/* Play pop-up: a native <dialog> opened with showModal(). Below 720px it becomes a
+   full-height sheet. */
+.m-play-dialog {
+  width: min(680px, calc(100vw - 48px)); max-height: calc(100vh - 64px);
+  padding: 0; border: 1px solid var(--m-rule); border-radius: 10px;
+  border-top: 4px solid var(--play-color, var(--m-teal));
+  background: var(--m-bg); color: var(--m-ink);
+  box-shadow: 0 24px 64px rgba(31,31,31,0.22);
+}
+.m-play-dialog::backdrop { background: rgba(31,31,31,0.45); }
+.m-play-dialog-body { padding: 28px 32px 24px; display: flex; flex-direction: column; gap: 16px; }
+.m-play-dialog-head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start; }
+.m-play-dialog-icon { width: 44px; height: 44px; border-radius: 10px; }
+.m-play-dialog-title {
+  font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1.2; margin: 0;
+}
+.m-play-dialog-meta {
+  font-family: 'Manrope', sans-serif; font-size: 13px; color: var(--m-ink-mute); margin: 4px 0 0;
+}
+.m-play-dialog-close {
+  font-size: 16px; line-height: 1; color: var(--m-ink-2); cursor: pointer;
+  width: 36px; height: 36px; border-radius: 999px;
+  background: transparent; border: 1px solid var(--m-rule);
+}
+.m-play-dialog-close:hover { border-color: var(--m-ink-2); color: var(--m-ink); }
+.m-play-dialog-summary {
+  font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.5; color: var(--m-ink-2); margin: 0;
+}
+.m-play-dialog-prompt {
+  font-family: 'Manrope', sans-serif; font-size: 15px; line-height: 1.6; color: var(--m-ink);
+  white-space: pre-wrap; overflow-y: auto; max-height: 45vh;
+  padding: 18px 20px; border-radius: 8px;
+  background: #FBF8F2; border: 1px solid var(--m-rule);
+}
+.m-play-dialog-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.m-play-dialog-actions .m-cta { padding: 11px 20px; }
+.m-play-dialog-note {
+  font-family: 'Manrope', sans-serif; font-size: 13px; color: var(--m-ink-mute); margin: 0;
+}
+.m-play-dialog :focus-visible { outline: 2px solid var(--m-teal); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .m-play-dialog {
+    width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
+    margin: 0; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0;
+  }
+  .m-play-dialog-body { padding: 20px; min-height: 100%; box-sizing: border-box; }
+  .m-play-dialog-prompt { max-height: none; flex: 1; }
 }

@@ -272,16 +272,16 @@ The day at a glance, only the meetings worth noticing…
 ┌────────────────────────────────────────────────────┐
 │ Every weekday at 8am, send me one short email…     │
 └────────────────────────────────────────────────────┘
-[Copy prompt]  [Copy link]
+[Copy prompt]
 Paste it to Curia, or to any agent you use.
 ```
 
 - The prompt shows in a readable box (preserving line breaks; not monospace) that scrolls if
   long.
-- **Copy prompt** copies the body; **Copy link** copies the absolute URL of the play (no query
-  string). Both use `navigator.clipboard.writeText` and show "Copied" for about two seconds. If
-  the clipboard API is unavailable or refused, select the prompt text and show "Press ⌘C / Ctrl+C
-  to copy".
+- **Copy prompt** copies the body with `navigator.clipboard.writeText` and shows "Copied" for
+  about two seconds. If the clipboard API is unavailable or refused, select the prompt text and
+  show "Press ⌘C / Ctrl+C to copy". There is no "Copy link" button: the address bar already holds
+  the play's link. *(Owner decision during the build, 2026-12-04.)*
 - Accessible dialog: `role="dialog"`, `aria-modal`, labelled by the title, focus moves into it on
   open and is trapped while open, focus returns to the card on close, page scroll is locked
   behind it.

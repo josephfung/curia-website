@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import MarketingHeader from '../components/MarketingHeader.jsx';
 import MarketingFooter from '../components/MarketingFooter.jsx';
 import CategoryChips from '../components/playbook/CategoryChips.jsx';
 import PlayCard from '../components/playbook/PlayCard.jsx';
+import PlayDialog from '../components/playbook/PlayDialog.jsx';
 import { PLAYS, PLAYS_BY_SLUG } from '../playbook/plays.js';
 import { filterPlays } from '../playbook/filter.js';
 import { playbookHref, readPlaybookUrl } from '../playbook/url.js';
@@ -17,6 +18,7 @@ const readLocation = () => readPlaybookUrl(window.location.pathname, window.loca
 const PlaybookPage = () => {
   const [state, setState] = useState(readLocation);
   const { slug, category, q } = state;
+  const openerRef = useRef(null);
 
   useEffect(() => {
     const onPopState = () => setState(readLocation());
@@ -30,11 +32,33 @@ const PlaybookPage = () => {
     setState(next);
   };
 
-  const openPlay = (playSlug) => {
+  const openPlay = (playSlug, opener) => {
+    openerRef.current = opener ?? null;
     window.history.pushState({ playbookDialog: true }, '', playbookHref({ slug: playSlug, category, q }));
     setState({ ...state, slug: playSlug });
   };
 
+  // If this visit opened the play, step back through history so Back and Forward stay
+  // consistent. A visitor who arrived on a play's link has no list entry to go back to (it
+  // would leave the site), so swap the URL for the list instead.
+  const closePlay = () => {
+    if (window.history.state?.playbookDialog) {
+      window.history.back();
+    } else {
+      window.history.replaceState(null, '', playbookHref({ category, q }));
+      setState({ ...state, slug: null });
+    }
+  };
+
+  // Return focus to the card that opened the play, once the dialog has gone.
+  useEffect(() => {
+    if (slug === null && openerRef.current) {
+      openerRef.current.focus();
+      openerRef.current = null;
+    }
+  }, [slug]);
+
+  const open = slug ? PLAYS_BY_SLUG.get(slug) : null;
   const visible = useMemo(() => filterPlays(PLAYS, { category, q }), [category, q]);
 
   return (
@@ -85,6 +109,7 @@ const PlaybookPage = () => {
           )}
         </div>
       </main>
+      {open && <PlayDialog play={open} onClose={closePlay} />}
       <MarketingFooter home={false} />
     </>
   );
