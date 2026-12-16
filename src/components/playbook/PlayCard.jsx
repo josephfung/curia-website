@@ -20,6 +20,7 @@ const PlayCard = ({ play, href, onOpen }) => {
       <span className="m-play-card-summary">{play.summary}</span>
       <span className="m-play-card-meta">
         {play.builtIn && <span className="m-play-badge">Built in</span>}
+        {play.tags.map((tag) => <span key={tag} className="m-play-badge m-play-tag">{tag}</span>)}
         {play.when} · {category.label}
       </span>
     </a>

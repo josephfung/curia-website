@@ -32,6 +32,10 @@ export function parsePlay(slug, raw) {
     icon: data.icon,
     order: data.order === undefined ? undefined : Number(data.order),
     summary: data.summary,
+    // Optional: who the play suits, shown in the pop-up. Curia matches on it too.
+    ...(data.helpful_when ? { helpfulWhen: data.helpful_when } : {}),
+    // Optional, open-ended and comma-separated (basics, advanced, ...): any tag is fine.
+    tags: (data.tags ?? '').split(',').map((t) => t.trim()).filter(Boolean),
     // A built-in documents something Curia already does; its body is a description, not a
     // prompt to copy. Anything but "true" is reported by validatePlay.
     builtIn: data.built_in === 'true',

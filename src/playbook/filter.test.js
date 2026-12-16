@@ -36,6 +36,15 @@ describe('filterPlays', () => {
     expect(slugs(filterPlays(PLAYS, { category: null, q: 'Board' }))).toEqual(['board-prep'])
   })
 
+  it('matches helpful_when and tags', () => {
+    const plays = [
+      ...PLAYS,
+      play('meeting-prep', 'calendar', 40, { title: 'Meeting prep', helpfulWhen: 'You go from meeting to meeting', tags: ['basics'] }),
+    ]
+    expect(slugs(filterPlays(plays, { category: null, q: 'go from meeting' }))).toEqual(['meeting-prep'])
+    expect(slugs(filterPlays(plays, { category: null, q: 'basics' }))).toEqual(['meeting-prep'])
+  })
+
   it('requires every word to match', () => {
     expect(slugs(filterPlays(PLAYS, { category: null, q: 'calendar weather' }))).toEqual(['travel-day-weather'])
     expect(slugs(filterPlays(PLAYS, { category: null, q: 'calendar' }))).toEqual(['travel-day-weather', 'conflict-check'])
