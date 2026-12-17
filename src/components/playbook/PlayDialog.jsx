@@ -106,6 +106,16 @@ const PlayDialog = ({ play, onClose }) => {
           </button>
         </header>
         <p className="m-play-dialog-summary">{play.summary}</p>
+        {play.helpfulWhen && (
+          <p className="m-play-dialog-helpful">
+            <strong>Helpful when:</strong> {play.helpfulWhen}
+          </p>
+        )}
+        {play.tags.length > 0 && (
+          <p className="m-play-dialog-tags">
+            {play.tags.map((tag) => <span key={tag} className="m-play-badge m-play-tag">{tag}</span>)}
+          </p>
+        )}
         {play.builtIn ? (
           <>
             <p className="m-play-dialog-builtin">

@@ -27,9 +27,18 @@ describe('parsePlay', () => {
       icon: 'sunrise',
       order: 10,
       summary: 'The day at a glance',
+      tags: [],
       builtIn: false,
       prompt: 'Every weekday at 8am, send me one short email.',
     })
+  })
+
+  it('reads helpful_when and comma-separated tags, accepting any tag', () => {
+    const raw = RAW.replace('order: 10', 'order: 10\nhelpful_when: You start the day piecing it together\ntags: basics,  voice , a-new-one\nneeds: calendar\nadapt: Keep the time')
+    const play = parsePlay('x', raw)
+    expect(play.helpfulWhen).toBe('You start the day piecing it together')
+    expect(play.tags).toEqual(['basics', 'voice', 'a-new-one'])
+    expect(validatePlay(play, ctx)).toEqual([])
   })
 
   it('handles CRLF line endings', () => {
